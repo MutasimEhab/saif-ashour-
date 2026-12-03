@@ -1,0 +1,42 @@
+import type { GlobalConfig } from 'payload'
+
+import { authenticated } from '@/access/authenticated'
+
+export const Profile: GlobalConfig = {
+  slug: 'profile',
+  access: {
+    read: () => true,
+    update: authenticated,
+  },
+  label: 'Profile and site settings',
+  admin: { group: 'Profile and CV' },
+  fields: [
+    { name: 'displayName', type: 'text', localized: true, required: true },
+    { name: 'professionalTitle', type: 'text', localized: true, required: true },
+    { name: 'introduction', type: 'textarea', localized: true, maxLength: 500 },
+    { name: 'qualification', type: 'text', localized: true },
+    { name: 'portrait', type: 'upload', relationTo: 'media', admin: { description: 'Use an approved portrait and add alternative text.' } },
+    {
+      name: 'verifiedDoctoralTitle',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { description: 'Only enable after the owner confirms and provides a verified doctoral qualification.' },
+    },
+    { name: 'teachingStartYear', type: 'number', min: 1900, max: 2200, defaultValue: 2012 },
+    { name: 'universityCoursesTaught', type: 'number', min: 0, defaultValue: 14, admin: { description: 'Questionnaire-derived figure; verify before publication.' } },
+    { name: 'email', type: 'email' },
+    { name: 'whatsapp', type: 'text', admin: { description: 'International format, digits only.' } },
+    {
+      name: 'socialLinks',
+      type: 'array',
+      maxRows: 8,
+      fields: [
+        { name: 'label', type: 'text', localized: true, required: true },
+        { name: 'url', type: 'text', required: true },
+        { name: 'enabled', type: 'checkbox', defaultValue: true },
+      ],
+    },
+    { name: 'seoTitle', type: 'text', localized: true },
+    { name: 'seoDescription', type: 'textarea', localized: true, maxLength: 200 },
+  ],
+}

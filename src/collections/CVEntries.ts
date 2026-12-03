@@ -1,0 +1,30 @@
+import type { CollectionConfig } from 'payload'
+
+import { authenticated } from '@/access/authenticated'
+import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
+
+export const CVEntries: CollectionConfig<'cv-entries'> = {
+  slug: 'cv-entries',
+  access: { create: authenticated, delete: authenticated, read: authenticatedOrPublished, update: authenticated },
+  admin: { useAsTitle: 'title', defaultColumns: ['title', 'section', 'startDate', '_status'], group: 'Profile and CV' },
+  fields: [
+    { name: 'section', type: 'select', required: true, options: [
+      { label: 'Education', value: 'education' },
+      { label: 'Professional experience', value: 'experience' },
+      { label: 'Teaching', value: 'teaching' },
+      { label: 'Training', value: 'training' },
+      { label: 'Skills', value: 'skills' },
+      { label: 'Certificates', value: 'certificates' },
+      { label: 'Languages', value: 'languages' },
+    ] },
+    { name: 'title', type: 'text', localized: true, required: true },
+    { name: 'organization', type: 'text', localized: true },
+    { name: 'location', type: 'text', localized: true },
+    { name: 'startDate', type: 'date' },
+    { name: 'endDate', type: 'date' },
+    { name: 'description', type: 'textarea', localized: true },
+    { name: 'sortOrder', type: 'number', defaultValue: 0 },
+  ],
+  versions: { drafts: true, maxPerDoc: 30 },
+  timestamps: true,
+}

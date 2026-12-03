@@ -1,0 +1,38 @@
+import { Download, Printer } from 'lucide-react'
+
+import { PageIntro, PageBody } from '@/components/InnerPage'
+import { PrintButton } from '@/components/PrintButton'
+import { findPublished, getPublicProfile } from '@/lib/cms'
+import { copy, isLocale, type Locale } from '@/lib/copy'
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params
+  const locale: Locale = isLocale(raw) ? raw : 'ar'
+  return { title: copy[locale].page.cv.title, description: copy[locale].page.cv.intro, alternates: { canonical: `/${locale}/cv`, languages: { ar: '/ar/cv', en: '/en/cv' } } }
+}
+
+export default async function CVPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params
+  if (!isLocale(raw)) return null
+  const locale = raw
+  const t = copy[locale]
+  const [profile, entries] = await Promise.all([getPublicProfile(locale), findPublished<Record<string, any>>('cv-entries', locale, 100)])
+  const sectionNames: Record<string, string> = locale === 'ar' ? {
+    education: 'التعليم والمؤهلات', experience: 'الخبرة المهنية', teaching: 'الخبرة الأكاديمية', training: 'التدريب', skills: 'المهارات', certificates: 'الشهادات', languages: 'اللغات',
+  } : {
+    education: 'Education & qualifications', experience: 'Professional experience', teaching: 'Academic experience', training: 'Training', skills: 'Skills', certificates: 'Certificates', languages: 'Languages',
+  }
+  const groups = Object.entries(sectionNames).map(([key, label]) => ({ key, label, items: entries.filter((entry) => entry.section === key) })).filter((group) => group.items.length)
+  return <><PageIntro locale={locale} title={t.page.cv.title} description={t.page.cv.intro} /><PageBody>
+    <div className="cv-toolbar"><span className="quiet-note">{locale === 'ar' ? 'تُعرض التفاصيل التي أُضيفت واعتمدت من لوحة التحكم.' : 'Only details added and approved through the dashboard are shown.'}</span><PrintButton><Printer size={16} />{locale === 'ar' ? 'طباعة السيرة' : 'Print CV'}</PrintButton></div>
+    <section className="cv-profile-card">
+      <p className="eyebrow">{locale === 'ar' ? 'الملف المهني' : 'Professional profile'}</p>
+      <h2>{profile.displayName || t.name}</h2>
+      <p>{profile.professionalTitle || t.role}</p>
+      <div className="cv-credential"><span>{t.qualificationLabel}</span><strong>{profile.qualification || t.qualification}</strong></div>
+      <div className="cv-facts"><span>{locale === 'ar' ? `التدريس الجامعي منذ ${profile.teachingStartYear || 2012}` : `University teaching since ${profile.teachingStartYear || 2012}`}</span><span>{locale === 'ar' ? `${profile.universityCoursesTaught || 14} مقررًا جامعيًا` : `${profile.universityCoursesTaught || 14} university courses taught`}</span></div>
+    </section>
+    {groups.length ? <div className="cv-groups">{groups.map((group) => <section className="cv-group" key={group.key}><h2>{group.label}</h2><div className="cv-timeline">{group.items.map((item) => <article className="cv-entry" key={item.id}><span className="timeline-dot" /><div><h3>{item.title}</h3>{item.organization && <p className="cv-org">{item.organization}{item.location ? ` · ${item.location}` : ''}</p>}{item.description && <p>{item.description}</p>}</div></article>)}</div></section>)}</div> : <div className="empty-state"><h3>{t.emptyTitle}</h3><p>{t.emptyText}</p></div>}
+    <div className="cv-download-note"><Download size={18} /><p>{locale === 'ar' ? 'نسختا PDF العربية والإنجليزية ستظهران هنا بعد إضافتهما من لوحة التحكم.' : 'Arabic and English PDF copies will appear here after they are added in the dashboard.'}</p></div>
+  </PageBody></>
+}
