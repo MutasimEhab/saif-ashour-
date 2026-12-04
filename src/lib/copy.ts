@@ -7,7 +7,7 @@ export const copy = {
     role: 'محاضر جامعي ومدرب ومتخصص في النقل الدولي والخدمات اللوجستية وإدارة سلاسل الإمداد',
     intro: 'أشارك خبرتي الأكاديمية والمهنية في التعليم والتدريب والاستشارات، وأقدّم موارد تساعد على فهم مجالات النقل والخدمات اللوجستية.',
     nav: {
-      projects: 'المشاريع', achievements: 'الإنجازات', library: 'المكتبة', videos: 'المحاضرات', cv: 'السيرة الذاتية', services: 'الخدمات', contact: 'تواصل معي',
+      home: 'الرئيسية', projects: 'المشاريع', achievements: 'الإنجازات', library: 'المكتبة', videos: 'المحاضرات', cv: 'السيرة الذاتية', services: 'الخدمات', contact: 'تواصل معي',
     },
     eyebrow: 'منصة أكاديمية ومهنية',
     heroTitle: 'معرفةٌ عملية،\nوأثرٌ يمتد.',
@@ -69,7 +69,7 @@ export const copy = {
     role: 'University Lecturer, Trainer, and Specialist in International Transport, Logistics and Supply Chain Management',
     intro: 'I share my academic and professional experience through teaching, training, consulting, and practical resources in transport and logistics.',
     nav: {
-      projects: 'Projects', achievements: 'Achievements', library: 'Library', videos: 'Lectures', cv: 'CV', services: 'Services', contact: 'Contact',
+      home: 'Home', projects: 'Projects', achievements: 'Achievements', library: 'Library', videos: 'Lectures', cv: 'CV', services: 'Services', contact: 'Contact',
     },
     eyebrow: 'Academic & professional platform',
     heroTitle: 'Practical knowledge.\nLasting impact.',

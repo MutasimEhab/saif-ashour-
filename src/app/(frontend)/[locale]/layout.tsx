@@ -4,6 +4,9 @@ import React from 'react'
 
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
+import { SiteMotion } from '@/components/SiteMotion'
+import { SocialDock } from '@/components/SocialDock'
+import { getPublicProfile } from '@/lib/cms'
 import { isLocale, localeDir, type Locale } from '@/lib/copy'
 import { getSiteOrigin } from '@/lib/site-url'
 import '../globals.css'
@@ -29,6 +32,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale: rawLocale } = await params
   if (!isLocale(rawLocale)) notFound()
   const locale = rawLocale as Locale
+  const profile = await getPublicProfile(locale)
   return (
     <html lang={locale} dir={localeDir(locale)} suppressHydrationWarning>
       <head>
@@ -36,9 +40,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <meta name="theme-color" content="#112b46" />
       </head>
       <body>
+        <SiteMotion />
         <SiteHeader locale={locale} />
         <main id="main-content">{children}</main>
         <SiteFooter locale={locale} />
+        <SocialDock locale={locale} socialLinks={profile.socialLinks} whatsapp={profile.whatsapp} demoOnly={profile.demoOnly} />
       </body>
     </html>
   )

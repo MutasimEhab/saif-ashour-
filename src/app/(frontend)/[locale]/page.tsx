@@ -32,9 +32,9 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <section className="hero-section">
+      <section className="hero-section" data-reveal>
         <div className="container hero-grid">
-          <div className="hero-copy">
+          <div className="hero-copy" data-reveal>
             <p className="eyebrow hero-eyebrow"><span />{t.eyebrow}</p>
             <h1>{locale === 'ar' ? <>معرفةٌ عملية،<br /><span>وأثرٌ يمتد.</span></> : <>Practical knowledge.<br /><span>Lasting impact.</span></>}</h1>
             <p className="hero-role">{profile.professionalTitle || t.role}</p>
@@ -45,7 +45,7 @@ export default async function HomePage({ params }: Props) {
             </div>
             <a className="scroll-cue" href="#focus"><span>{locale === 'ar' ? 'اكتشف المنصة' : 'Explore the platform'}</span><ArrowDown size={15} /></a>
           </div>
-          <aside className="hero-aside" aria-label={t.qualificationLabel}>
+          <aside className="hero-aside" aria-label={t.qualificationLabel} data-reveal>
             <div className="portrait-placeholder">
               <div className="portrait-initials" aria-hidden="true">س ش</div>
               <p>{t.portraitNote}</p>
@@ -64,7 +64,7 @@ export default async function HomePage({ params }: Props) {
 
       <HomeSections locale={locale} />
 
-      <section className="section resource-preview-section">
+      <section className="section resource-preview-section" data-reveal>
         <div className="container">
           <div className="section-heading-row">
             <SectionHeading eyebrow={locale === 'ar' ? 'المعرفة المشتركة' : 'Shared knowledge'} title={t.latestTitle} description={t.latestIntro} locale={locale} />
@@ -75,7 +75,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       {projects.length > 0 && (
-        <section className="section compact-section">
+        <section className="section compact-section" data-reveal>
           <div className="container">
             <div className="section-heading-row">
               <SectionHeading eyebrow={locale === 'ar' ? 'أعمال مختارة' : 'Selected work'} title={t.projects} locale={locale} />

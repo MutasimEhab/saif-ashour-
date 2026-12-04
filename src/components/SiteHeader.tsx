@@ -12,6 +12,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const [dark, setDark] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     const stored = localStorage.getItem('saif-theme')
@@ -19,6 +20,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     const theme = stored || (prefersDark ? 'dark' : 'light')
     document.documentElement.dataset.theme = theme
     setDark(theme === 'dark')
+  }, [])
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 12)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
   }, [])
 
   function toggleTheme() {
@@ -29,11 +37,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   }
 
   const links = [
+    ['home', ''] as const,
     ['projects', '/projects'], ['achievements', '/achievements'], ['library', '/library'], ['videos', '/videos'], ['cv', '/cv'], ['services', '/services'],
   ] as const
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
         <Link className="brand-lockup" href={`/${locale}`} aria-label={t.name}>
           <span className="brand-monogram" aria-hidden="true">س</span>
@@ -41,9 +50,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </Link>
 
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>
-          {links.map(([key, path]) => (
-            <Link key={path} href={`/${locale}${path}`} onClick={() => setMenuOpen(false)}>{t.nav[key]}</Link>
-          ))}
+          {links.map(([key, path]) => {
+            const href = `/${locale}${path}`
+            const active = path ? pathname === href || pathname.startsWith(`${href}/`) : pathname === href || pathname === `/${locale}/`
+            return <Link key={key} href={href} aria-current={active ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t.nav[key]}</Link>
+          })}
           <Link className="nav-contact-mobile" href={`/${locale}/contact`} onClick={() => setMenuOpen(false)}>{t.nav.contact}</Link>
         </nav>
 
