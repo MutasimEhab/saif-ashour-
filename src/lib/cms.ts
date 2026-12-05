@@ -93,9 +93,15 @@ export async function searchPublished(query: string, locale: Locale) {
   if (!term) return []
   if (!isCMSConfigured() || (useDemoPreview() && isLocalDatabase())) {
     if (!useDemoPreview()) return []
-    return ['projects', 'library-items', 'achievements', 'videos']
-      .flatMap((collection) => demoContent(collection, locale).map((item) => ({ ...item, _collection: collection })))
-      .filter((item) => `${item.title || ''} ${item.summary || ''} ${item.course || ''}`.toLowerCase().includes(term.toLowerCase()))
+    const demoItems = (
+      ['projects', 'library-items', 'achievements', 'videos']
+        .flatMap((collection) => demoContent(collection, locale).map((item) => ({ ...item, _collection: collection })))
+    ) as Array<Record<string, unknown> & { _collection: string }>
+    const normalizedTerm = term.toLowerCase()
+    return demoItems
+      .filter((item) => [item.title, item.summary, item.course].some(
+        (value) => typeof value === 'string' && value.toLowerCase().includes(normalizedTerm),
+      ))
       .slice(0, 30)
   }
   try {
