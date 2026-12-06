@@ -42,6 +42,14 @@ function viewDocument(doc: Data, section: NonNullable<ReturnType<typeof getAdmin
     else if (value && typeof value === 'object' && 'filename' in value) result[field.name] = value.filename
     else result[field.name] = value ?? ''
   }
+  if (section.slug === 'pages') {
+    const localizedLayout = doc.layout || {}
+    for (const locale of ['ar', 'en'] as const) {
+      const layout = Array.isArray(localizedLayout) ? localizedLayout : localizedLayout[locale] || []
+      const contentBlock = layout.find((block: Data) => block.blockType === 'content')
+      result.contentText = { ...(result.contentText || {}), [locale]: plainText(contentBlock?.columns?.[0]?.richText) }
+    }
+  }
   return result
 }
 
@@ -64,11 +72,9 @@ function inputForLocale(body: Data, section: NonNullable<ReturnType<typeof getAd
     data.socialLinks = String(body.socialLinks).split('\n').map((line: string) => line.split('|').map((part) => part.trim())).filter((parts: string[]) => parts[2]).map((parts: string[]) => ({ label: parts[locale === 'ar' ? 0 : 1] || parts[0] || '', url: parts[2], enabled: parts[3]?.toLowerCase() !== 'no' }))
   }
   if (section.slug === 'pages') {
-    const localizedTitle = body.heroText || {}
-    const heroText = typeof localizedTitle === 'object' ? localizedTitle[locale] || '' : localizedTitle
     const contentValue = body.contentText || {}
     const contentText = typeof contentValue === 'object' ? contentValue[locale] || '' : contentValue
-    data.hero = { type: 'lowImpact', richText: richText(heroText) }
+    data.hero = { type: 'lowImpact' }
     data.layout = [{ blockType: 'content', columns: [{ size: 'full', richText: richText(contentText), enableLink: false }] }]
   }
   if (body._status) data._status = body._status
@@ -143,14 +149,37 @@ export async function PATCH(request: Request, context: Context) {
     const id = new URL(request.url).searchParams.get('id')
     if (!id) return NextResponse.json({ error: 'معرّف العنصر مفقود.' }, { status: 400 })
     const ar = inputForLocale(body, section, 'ar')
+    if (section.slug === 'pages' && ar.layout) {
+      const previous = await payload.findByID({ collection: 'pages', id, locale: 'ar', draft: true, depth: 0, overrideAccess: false, user }) as Data
+      ar.layout = preservePageLayout(previous.layout, ar.layout)
+      delete ar.hero
+    }
     await payload.update({ collection: section.collection as any, id, data: ar, locale: 'ar', draft: body._status !== 'published', overrideAccess: false, user })
     const en = inputForLocale(body, section, 'en')
+    if (section.slug === 'pages' && en.layout) {
+      const previous = await payload.findByID({ collection: 'pages', id, locale: 'en', draft: true, depth: 0, overrideAccess: false, user }) as Data
+      en.layout = preservePageLayout(previous.layout, en.layout)
+      delete en.hero
+    }
     if (Object.keys(en).length) await payload.update({ collection: section.collection as any, id, data: en, locale: 'en', draft: body._status !== 'published', overrideAccess: false, user })
     return NextResponse.json({ ok: true })
   } catch (error) {
     const message = error instanceof Error ? error.message : 'تعذر حفظ التعديلات.'
     return NextResponse.json({ error: message.slice(0, 240) }, { status: 400 })
   }
+}
+
+function preservePageLayout(existingLayout: any, incomingLayout: any[]) {
+  const layout = Array.isArray(existingLayout) ? structuredClone(existingLayout) : []
+  const contentIndex = layout.findIndex((block: Data) => block.blockType === 'content')
+  if (contentIndex === -1) return [...layout, ...incomingLayout]
+  const oldBlock = layout[contentIndex]
+  const oldColumns = Array.isArray(oldBlock.columns) ? oldBlock.columns : []
+  const incomingColumn = incomingLayout[0]?.columns?.[0]
+  if (!oldColumns.length) oldColumns.push({ size: 'full', richText: incomingColumn?.richText })
+  else oldColumns[0] = { ...oldColumns[0], richText: incomingColumn?.richText }
+  layout[contentIndex] = { ...oldBlock, columns: oldColumns }
+  return layout
 }
 
 export async function DELETE(request: Request, context: Context) {

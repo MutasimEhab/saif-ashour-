@@ -49,7 +49,6 @@ export const adminSections: AdminSection[] = [
     fields: [
       { name: 'title', label: 'عنوان الصفحة', type: 'text', localized: true, required: true },
       { name: 'slug', label: 'رابط الصفحة المختصر', type: 'text', required: true, help: 'اكتب أحرفًا إنجليزية صغيرة وأرقامًا وشرطة.' },
-      { name: 'heroText', label: 'المقدمة', type: 'textarea', localized: true },
       { name: 'contentText', label: 'محتوى الصفحة', type: 'richtext', localized: true },
       { name: 'seoTitle', label: 'عنوان محركات البحث', type: 'text', localized: true },
       { name: 'seoDescription', label: 'وصف محركات البحث', type: 'textarea', localized: true },
