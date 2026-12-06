@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
+import { revalidateProfile } from './hooks/revalidateProfile'
 
 export const Profile: GlobalConfig = {
   slug: 'profile',
@@ -10,6 +11,7 @@ export const Profile: GlobalConfig = {
   },
   label: 'Profile and site settings',
   admin: { group: 'Profile and CV' },
+  hooks: { afterChange: [revalidateProfile] },
   fields: [
     { name: 'displayName', type: 'text', localized: true, required: true },
     { name: 'professionalTitle', type: 'text', localized: true, required: true },

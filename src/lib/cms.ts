@@ -1,5 +1,6 @@
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import { unstable_cache } from 'next/cache'
 import { cache } from 'react'
 
 import type { Locale } from '@/lib/copy'
@@ -69,6 +70,16 @@ export async function findPublished<T = Record<string, unknown>>(
     return (useDemoPreview() ? demoContent(collection, locale).slice(0, limit) : []) as T[]
   }
   try {
+    const docs = await findPublishedCached(collection, locale, limit) as T[]
+    return (docs.length || !useDemoPreview() ? docs : demoContent(collection, locale).slice(0, limit)) as T[]
+  } catch (error) {
+    console.error(`Could not load published ${collection} content.`, error)
+    return (useDemoPreview() ? demoContent(collection, locale).slice(0, limit) : []) as T[]
+  }
+}
+
+const findPublishedCached = unstable_cache(
+  async (collection: string, locale: Locale, limit: number): Promise<Record<string, any>[]> => {
     const payload = await getPayload({ config: configPromise })
     const result = await payload.find({
       collection: collection as never,
@@ -80,13 +91,11 @@ export async function findPublished<T = Record<string, unknown>>(
       sort: '-createdAt',
       overrideAccess: false,
     })
-    const docs = result.docs as T[]
-    return (docs.length || !useDemoPreview() ? docs : demoContent(collection, locale).slice(0, limit)) as T[]
-  } catch (error) {
-    console.error(`Could not load published ${collection} content.`, error)
-    return (useDemoPreview() ? demoContent(collection, locale).slice(0, limit) : []) as T[]
-  }
-}
+    return result.docs as Record<string, any>[]
+  },
+  ['public-published-content'],
+  { revalidate: 60, tags: ['public-content'] },
+)
 
 export async function searchPublished(query: string, locale: Locale) {
   const term = query.trim().slice(0, 100)
@@ -134,7 +143,7 @@ export async function searchPublished(query: string, locale: Locale) {
   }
 }
 
-export const getPublicProfile = cache(async (locale: Locale) => {
+const getPublicProfileCached = unstable_cache(async (locale: Locale) => {
   const fallback = {
     displayName: locale === 'ar' ? 'سيف شعبان عاشور' : 'Saif Shaaban Ashour',
     professionalTitle:
@@ -184,4 +193,6 @@ export const getPublicProfile = cache(async (locale: Locale) => {
     console.error('Could not load the public profile.', error)
     return useDemoPreview() ? demoProfile : fallback
   }
-})
+}, ['public-profile'], { revalidate: 60, tags: ['public-profile'] })
+
+export const getPublicProfile = cache(getPublicProfileCached)

@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
 import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
+import { revalidatePublicContentAfterChange, revalidatePublicContentAfterDelete } from '@/hooks/revalidatePublicContent'
 
 export const Achievements: CollectionConfig<'achievements'> = {
   slug: 'achievements',
@@ -41,6 +42,7 @@ export const Achievements: CollectionConfig<'achievements'> = {
     { name: 'showOnHome', type: 'checkbox', defaultValue: false },
     { name: 'sortOrder', type: 'number', defaultValue: 0 },
   ],
+  hooks: { afterChange: [revalidatePublicContentAfterChange], afterDelete: [revalidatePublicContentAfterDelete] },
   versions: { drafts: { autosave: { interval: 1000 } }, maxPerDoc: 30 },
   timestamps: true,
 }

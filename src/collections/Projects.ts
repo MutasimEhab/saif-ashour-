@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
 import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
+import { revalidatePublicContentAfterChange, revalidatePublicContentAfterDelete } from '@/hooks/revalidatePublicContent'
 
 export const Projects: CollectionConfig<'projects'> = {
   slug: 'projects',
@@ -17,6 +18,7 @@ export const Projects: CollectionConfig<'projects'> = {
     group: 'Website content',
     description: 'Academic, training, and professional projects. Publish only verified information.',
   },
+  hooks: { afterChange: [revalidatePublicContentAfterChange], afterDelete: [revalidatePublicContentAfterDelete] },
   fields: [
     { name: 'title', type: 'text', localized: true, required: true },
     { name: 'slug', type: 'text', unique: true, required: true, index: true },

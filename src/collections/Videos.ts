@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
 import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
+import { revalidatePublicContentAfterChange, revalidatePublicContentAfterDelete } from '@/hooks/revalidatePublicContent'
 
 export const Videos: CollectionConfig<'videos'> = {
   slug: 'videos',
@@ -23,6 +24,7 @@ export const Videos: CollectionConfig<'videos'> = {
     { name: 'viewCountUpdatedAt', type: 'date' },
     { name: 'sortOrder', type: 'number', defaultValue: 0 },
   ],
+  hooks: { afterChange: [revalidatePublicContentAfterChange], afterDelete: [revalidatePublicContentAfterDelete] },
   versions: { drafts: true, maxPerDoc: 20 },
   timestamps: true,
 }

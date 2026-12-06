@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
 import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
+import { revalidatePublicContentAfterChange, revalidatePublicContentAfterDelete } from '@/hooks/revalidatePublicContent'
 
 export const LibraryItems: CollectionConfig<'library-items'> = {
   slug: 'library-items',
@@ -48,6 +49,8 @@ export const LibraryItems: CollectionConfig<'library-items'> = {
     { name: 'publishedAt', type: 'date', admin: { position: 'sidebar' } },
   ],
   hooks: {
+    afterChange: [revalidatePublicContentAfterChange],
+    afterDelete: [revalidatePublicContentAfterDelete],
     beforeChange: [
       ({ data }) => {
         if (data?.sourceType === 'file' && !data?.file) throw new Error('Choose an authorized file or change the source type to External source.')

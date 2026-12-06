@@ -22,7 +22,9 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-export const dynamic = 'force-dynamic'
+// Serve public pages from the Vercel cache, then refresh them in the background.
+// CMS hooks invalidate tagged data after content changes; the time limit is a fallback.
+export const revalidate = 60
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }]

@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
 import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
+import { revalidatePublicContentAfterChange, revalidatePublicContentAfterDelete } from '@/hooks/revalidatePublicContent'
 
 export const CVEntries: CollectionConfig<'cv-entries'> = {
   slug: 'cv-entries',
@@ -25,6 +26,7 @@ export const CVEntries: CollectionConfig<'cv-entries'> = {
     { name: 'description', type: 'textarea', localized: true },
     { name: 'sortOrder', type: 'number', defaultValue: 0 },
   ],
+  hooks: { afterChange: [revalidatePublicContentAfterChange], afterDelete: [revalidatePublicContentAfterDelete] },
   versions: { drafts: true, maxPerDoc: 30 },
   timestamps: true,
 }
