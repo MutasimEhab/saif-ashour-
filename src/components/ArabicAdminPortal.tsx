@@ -185,7 +185,7 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
         <div className="admin-content">
           <section className="admin-welcome">
             <div><span className="admin-kicker"><Sparkles size={14} /> مركز إدارة الموقع الذكي</span><h2>مرحبًا بعودتك، {user.name || 'أهلًا بك'} 👋</h2><p>ابدأ من الملف الشخصي، ثم أضف محتواك وعاين كيف سيظهر للزوار.</p></div>
-            <div className="admin-welcome-actions"><a href="/admin/collections/projects/create"><span>＋</span> إضافة محتوى جديد</a><div className="admin-welcome-seal" aria-hidden="true">س</div></div>
+            <div className="admin-welcome-actions"><a href="/ar/admin/projects"><span>＋</span> إضافة محتوى جديد</a><div className="admin-welcome-seal" aria-hidden="true">س</div></div>
           </section>
           <section className="admin-stats" aria-label="إحصائيات الموقع">
             <article className="admin-stat"><span className="admin-stat-icon admin-stat-icon--green"><Activity size={18} /></span><span className="admin-stat-label">إجمالي عناصر المحتوى</span><strong>{contentCount}</strong><small>عبر أقسام الموقع</small></article>
@@ -202,7 +202,7 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
                 {visibleSections.length === 0 && <p className="admin-empty-search">ما لقينا قسم بهذا الاسم.</p>}
               </div>
             </section>
-            <aside className="admin-panel admin-guide-panel"><span className="admin-guide-icon"><Sparkles size={18} /></span><span className="admin-kicker">مساعدك في البداية</span><h2>خطواتك القادمة</h2><p>رتّب محتوى الموقع بهذه الخطوات البسيطة:</p><ol><li><span>١</span> حدّث الملف الشخصي وبيانات التواصل.</li><li><span>٢</span> أضف المشاريع والإنجازات والموارد.</li><li><span>٣</span> راجع الرسائل الواردة وتابعها.</li></ol><a href="/admin/globals/profile" className="admin-guide-link">ابدأ بتحديث الملف الشخصي <ArrowLeft size={15} /></a></aside>
+            <aside className="admin-panel admin-guide-panel"><span className="admin-guide-icon"><Sparkles size={18} /></span><span className="admin-kicker">مساعدك في البداية</span><h2>خطواتك القادمة</h2><p>رتّب محتوى الموقع بهذه الخطوات البسيطة:</p><ol><li><span>١</span> حدّث الملف الشخصي وبيانات التواصل.</li><li><span>٢</span> أضف المشاريع والإنجازات والموارد.</li><li><span>٣</span> راجع الرسائل الواردة وتابعها.</li></ol><a href="/ar/admin/profile" className="admin-guide-link">ابدأ بتحديث الملف الشخصي <ArrowLeft size={15} /></a></aside>
           </div>
           <footer className="admin-footer"><span>منصة سيف عاشور الأكاديمية والمهنية</span><span>محتواك محفوظ في قاعدة بيانات الموقع</span></footer>
         </div>
