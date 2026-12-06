@@ -2,10 +2,10 @@
 
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { Activity, ArrowLeft, ArrowUpLeft, BookOpen, BriefcaseBusiness, FileImage, FileText, GraduationCap, LayoutDashboard, LifeBuoy, LogOut, Mail, Search, ShieldCheck, Sparkles, UserRound, Video } from 'lucide-react'
+import { Activity, ArrowLeft, ArrowUpLeft, BookOpen, BriefcaseBusiness, Camera, FileImage, FileText, GraduationCap, KeyRound, LayoutDashboard, LifeBuoy, LogOut, Mail, Search, ShieldCheck, Sparkles, UserRound, Video, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
-type User = { name?: string; email?: string } | null
+type User = { id: number; name?: string | null; email: string; username?: string | null; avatar?: { url?: string | null; alt?: string | null } | null } | null
 type Section = { title: string; subtitle: string; href: string; slug: string; global?: boolean; count?: number }
 const sectionIcons: Record<string, LucideIcon> = {
   profile: UserRound, pages: FileText, projects: BriefcaseBusiness, achievements: GraduationCap,
@@ -15,22 +15,35 @@ const sectionIcons: Record<string, LucideIcon> = {
 
 export default function ArabicAdminPortal({ user, sections }: { user: User; sections: Section[] }) {
   const router = useRouter()
-  const [email, setEmail] = useState('')
+  const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [search, setSearch] = useState('')
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false)
+  const [accountDialog, setAccountDialog] = useState<'profile' | 'password' | null>(null)
+  const [accountName, setAccountName] = useState(user?.name || '')
+  const [accountUsername, setAccountUsername] = useState(user?.username || '')
+  const [avatarUrl, setAvatarUrl] = useState(user?.avatar?.url || '')
+  const [accountMessage, setAccountMessage] = useState('')
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
 
   async function signIn(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setBusy(true)
     setError('')
     try {
+      const loginIdentifier = identifier.trim()
+      const credentials = loginIdentifier.includes('@')
+        ? { email: loginIdentifier, password }
+        : { username: loginIdentifier, password }
       const response = await fetch('/api/users/login', {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), password }),
+        body: JSON.stringify(credentials),
       })
       if (!response.ok) {
         setError('تعذر تسجيل الدخول. تأكد من البريد الإلكتروني وكلمة المرور ثم أعد المحاولة.')
@@ -55,6 +68,70 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
     router.refresh()
   }
 
+  async function saveProfile(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setBusy(true)
+    setAccountMessage('')
+    try {
+      const response = await fetch('/api/admin/account', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: accountName, username: accountUsername }),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'تعذر حفظ الملف الشخصي.')
+      setAccountMessage('تم حفظ بيانات الملف الشخصي.')
+      router.refresh()
+    } catch (saveError) {
+      setAccountMessage(saveError instanceof Error ? saveError.message : 'تعذر حفظ الملف الشخصي.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function uploadAvatar(file?: File) {
+    if (!file) return
+    setBusy(true)
+    setAccountMessage('')
+    try {
+      const form = new FormData()
+      form.set('avatar', file)
+      const response = await fetch('/api/admin/account/avatar', { method: 'POST', body: form })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'تعذر رفع الصورة.')
+      setAvatarUrl(result.avatar.url || '')
+      setAccountMessage('تم تحديث صورة الحساب.')
+      router.refresh()
+    } catch (uploadError) {
+      setAccountMessage(uploadError instanceof Error ? uploadError.message : 'تعذر رفع الصورة.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function changePassword(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setBusy(true)
+    setAccountMessage('')
+    try {
+      const response = await fetch('/api/admin/account/password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'تعذر تغيير كلمة المرور.')
+      setCurrentPassword('')
+      setNewPassword('')
+      setConfirmPassword('')
+      setAccountMessage('تم تغيير كلمة المرور بنجاح.')
+    } catch (passwordError) {
+      setAccountMessage(passwordError instanceof Error ? passwordError.message : 'تعذر تغيير كلمة المرور.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   if (!user) {
     return (
       <main className="arabic-admin arabic-admin--login">
@@ -62,8 +139,8 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
           <a className="admin-brand" href="/ar" aria-label="العودة إلى الموقع"><span className="admin-brand-mark">س</span><span>سيف عاشور <small>لوحة إدارة الموقع</small></span></a>
           <div className="admin-login-intro"><span className="admin-kicker">مساحة الإدارة الخاصة</span><h1>مرحبًا بعودتك</h1><p>سجّل الدخول لتحديث محتوى الموقع وإدارته.</p></div>
           <form className="admin-login-form" onSubmit={signIn}>
-            <label htmlFor="admin-email">البريد الإلكتروني</label>
-            <input id="admin-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@example.com" dir="ltr" />
+            <label htmlFor="admin-identifier">اسم المستخدم أو البريد الإلكتروني</label>
+            <input id="admin-identifier" type="text" autoComplete="username" required value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="اسم المستخدم أو name@example.com" dir="auto" />
             <label htmlFor="admin-password">كلمة المرور</label>
             <input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
             {error && <p className="admin-error" role="alert">{error}</p>}
@@ -93,7 +170,7 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
       <div className="admin-main">
         <header className="admin-topbar">
           <div><span className="admin-breadcrumb">لوحة التحكم <ArrowLeft size={13} /> الرئيسية</span><h1>نظرة عامة</h1></div>
-          <div className="admin-top-actions"><label className="admin-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="ابحث عن قسم…" aria-label="ابحث عن قسم" /></label><a href="/ar" target="_blank" rel="noreferrer" className="admin-preview"><ArrowUpLeft size={15} /> معاينة الموقع</a><span className="admin-avatar" title={user.name || user.email}>{(user.name || 'س').slice(0, 1)}</span></div>
+          <div className="admin-top-actions"><label className="admin-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="ابحث عن قسم…" aria-label="ابحث عن قسم" /></label><a href="/ar" target="_blank" rel="noreferrer" className="admin-preview"><ArrowUpLeft size={15} /> معاينة الموقع</a><div className="admin-account-menu"><button className="admin-avatar" title="إعدادات الحساب" aria-label="إعدادات الحساب" aria-expanded={accountMenuOpen} onClick={() => setAccountMenuOpen(!accountMenuOpen)}>{avatarUrl ? <img src={avatarUrl} alt="" /> : (user.name || user.username || 'س').slice(0, 1)}</button>{accountMenuOpen && <div className="admin-account-dropdown"><div className="admin-dropdown-identity"><strong>{user.name || 'مدير الموقع'}</strong><span dir="ltr">{user.email}</span></div><button onClick={() => { setAccountDialog('profile'); setAccountMenuOpen(false); setAccountMessage('') }}><UserRound size={16} /> الملف الشخصي</button><button onClick={() => { setAccountDialog('password'); setAccountMenuOpen(false); setAccountMessage('') }}><KeyRound size={16} /> تغيير كلمة المرور</button><button className="admin-dropdown-logout" onClick={signOut}><LogOut size={16} /> تسجيل الخروج</button></div>}</div></div>
         </header>
         <div className="admin-content">
           <section className="admin-welcome">
@@ -120,6 +197,7 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
           <footer className="admin-footer"><span>منصة سيف عاشور الأكاديمية والمهنية</span><span>متصل بقاعدة بيانات الموقع</span></footer>
         </div>
       </div>
+      {accountDialog && <div className="admin-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setAccountDialog(null) }}><section className="admin-account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-dialog-title"><button className="admin-dialog-close" aria-label="إغلاق" onClick={() => setAccountDialog(null)}><X size={18} /></button>{accountDialog === 'profile' ? <><span className="admin-dialog-icon"><UserRound size={19} /></span><span className="admin-kicker">إعدادات الحساب</span><h2 id="account-dialog-title">الملف الشخصي</h2><p className="admin-dialog-description">عدّل اسمك وصورة الحساب واسم المستخدم.</p><form className="admin-account-form" onSubmit={saveProfile}><label className="admin-avatar-upload">{avatarUrl ? <img src={avatarUrl} alt="صورة الحساب" /> : <span className="admin-avatar-placeholder"><Camera size={21} /></span>}<span><strong>تغيير الصورة</strong><small>JPG أو PNG أو WebP، حتى 5 ميغابايت</small></span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => uploadAvatar(event.target.files?.[0])} /></label><label>الاسم الظاهر<input required minLength={2} maxLength={80} value={accountName} onChange={(event) => setAccountName(event.target.value)} /></label><label>اسم المستخدم<input required minLength={3} maxLength={30} pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,29}" dir="ltr" value={accountUsername} onChange={(event) => setAccountUsername(event.target.value)} /><small className="admin-field-hint">أحرف إنجليزية وأرقام، ويمكن استخدام النقطة والشرطة.</small></label><label>البريد الإلكتروني<input value={user.email} readOnly dir="ltr" /></label>{accountMessage && <p className="admin-form-message" role="status">{accountMessage}</p>}<button className="admin-primary-button" disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'حفظ التغييرات'}</button></form></> : <><span className="admin-dialog-icon"><KeyRound size={19} /></span><span className="admin-kicker">الحماية</span><h2 id="account-dialog-title">تغيير كلمة المرور</h2><p className="admin-dialog-description">اختر كلمة مرور جديدة لا تقل عن 8 أحرف.</p><form className="admin-account-form" onSubmit={changePassword}><label>كلمة المرور الحالية<input type="password" autoComplete="current-password" required value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} /></label><label>كلمة المرور الجديدة<input type="password" autoComplete="new-password" minLength={8} required value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /></label><label>تأكيد كلمة المرور الجديدة<input type="password" autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} /></label>{accountMessage && <p className="admin-form-message" role="status">{accountMessage}</p>}<button className="admin-primary-button" disabled={busy}>{busy ? 'جارٍ التحديث…' : 'تحديث كلمة المرور'}</button></form></>}</section></div>}
     </main>
   )
 }

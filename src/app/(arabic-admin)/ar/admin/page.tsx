@@ -3,6 +3,8 @@ import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import ArabicAdminPortal from '@/components/ArabicAdminPortal'
 
+type PortalUser = { id: number; name?: string | null; email: string; username?: string | null; avatar?: { url?: string | null; alt?: string | null } | null }
+
 const sections = [
   { title: 'الملف الشخصي', subtitle: 'الاسم، الصورة، النبذة وبيانات التواصل', href: '/admin/globals/profile', slug: 'profile', global: true },
   { title: 'الصفحات', subtitle: 'الرئيسية وصفحات الموقع', href: '/admin/collections/pages', slug: 'pages' },
@@ -19,13 +21,29 @@ const sections = [
 export default async function ArabicAdminPage() {
   const cookieStore = await cookies()
   const token = cookieStore.get('payload-token')?.value
-  let user: { name?: string; email?: string } | null = null
+  let user: PortalUser | null = null
   const counts: Record<string, number> = {}
 
   if (token) {
     const payload = await getPayload({ config: configPromise })
     const auth = await payload.auth({ headers: await headers() })
-    user = auth.user as { name?: string; email?: string } | null
+    if (auth.user?.collection === 'users') {
+      const account = await payload.findByID({
+        collection: 'users',
+        id: auth.user.id,
+        depth: 1,
+        overrideAccess: false,
+        user: auth.user,
+      })
+      const avatar = account.avatar && typeof account.avatar === 'object' ? account.avatar : null
+      user = {
+        id: account.id,
+        name: account.name,
+        email: account.email,
+        username: account.username,
+        avatar: avatar ? { url: avatar.url, alt: avatar.alt } : null,
+      }
+    }
     if (user) {
       await Promise.all(sections.map(async (section) => {
         if (section.global) return

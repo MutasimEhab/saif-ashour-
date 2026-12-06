@@ -155,7 +155,8 @@ export interface UserAuthOperations {
     password: string;
   };
   login: {
-    email: string;
+    email?: string;
+    username?: string;
     password: string;
   };
   registerFirstUser: {
@@ -436,6 +437,8 @@ export interface Category {
 export interface User {
   id: number;
   name?: string | null;
+  username?: string | null;
+  avatar?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1749,6 +1752,8 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  username?: T;
+  avatar?: T | MediaSelect<T>;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
