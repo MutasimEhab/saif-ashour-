@@ -18,6 +18,7 @@ export const Profile: GlobalConfig = {
     { name: 'introduction', type: 'textarea', localized: true, maxLength: 500 },
     { name: 'qualification', type: 'text', localized: true },
     { name: 'portrait', type: 'upload', relationTo: 'media', admin: { description: 'Use an approved portrait and add alternative text.' } },
+    { name: 'cvPdf', type: 'upload', relationTo: 'media', admin: { description: 'Upload the PDF displayed as a downloadable CV on the CV page.' } },
     {
       name: 'verifiedDoctoralTitle',
       type: 'checkbox',

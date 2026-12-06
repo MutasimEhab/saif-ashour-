@@ -87,6 +87,8 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .scroll-cue svg { color: var(--brand); }
 .hero-aside { width: 100%; max-width: 405px; justify-self: end; }
 .portrait-placeholder { min-height: 330px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--brand-soft); text-align: center; }
+.portrait-placeholder--has-image { padding: 0; }
+.portrait-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .portrait-initials { width: 112px; height: 112px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--brand); font-size: 31px; font-weight: 600; }
 .portrait-placeholder p { max-width: 235px; margin: 18px 0 0; color: var(--ink-muted); font-size: 12px; line-height: 1.7; }
 .portrait-corner { position: absolute; width: 26px; height: 26px; border-color: var(--accent); }
@@ -242,6 +244,8 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .cv-org { font-weight: 600; }
 .cv-download-note { display: flex; align-items: flex-start; gap: 9px; margin-top: 20px; padding: 15px; border-inline-start: 2px solid var(--accent); background: var(--soft); color: var(--ink-muted); font-size: 13px; }
 .cv-download-note p { margin: 0; }
+.cv-download-link { align-items: center; color: var(--brand); text-decoration: none; }
+.cv-download-link:hover { text-decoration: underline; }
 .not-found { min-height: 55vh; display: grid; align-items: center; padding-block: 45px; }
 .not-found h1 { margin: 0; font-size: clamp(34px, 4vw, 48px); }
 .not-found p:not(.eyebrow) { color: var(--ink-muted); }

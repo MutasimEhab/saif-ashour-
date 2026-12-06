@@ -39,6 +39,7 @@ function viewDocument(doc: Data, section: NonNullable<ReturnType<typeof getAdmin
     } else if (field.type === 'richtext') result[field.name] = plainText(value)
     else if (field.type === 'list') result[field.name] = Array.isArray(value) ? value.map((item: Data) => item.label).join(', ') : ''
     else if (field.name === 'socialLinks') result[field.name] = Array.isArray(value) ? value.map((item: Data) => `${item.label?.ar || ''} | ${item.label?.en || ''} | ${item.url || ''} | ${item.enabled === false ? 'no' : 'yes'}`).join('\n') : ''
+    else if (field.type === 'upload' && value && typeof value === 'object') result[field.name] = { id: value.id, filename: value.filename || '', url: value.url || '' }
     else if (value && typeof value === 'object' && 'filename' in value) result[field.name] = value.filename
     else result[field.name] = value ?? ''
   }
@@ -62,7 +63,8 @@ function inputForLocale(body: Data, section: NonNullable<ReturnType<typeof getAd
       const localizedValue = typeof input === 'object' && input !== null ? input[locale] : input
       if (localizedValue !== undefined) data[field.name] = field.type === 'richtext' ? richText(localizedValue) : localizedValue
     } else if (input !== undefined) {
-      data[field.name] = field.type === 'richtext' ? richText(input)
+      data[field.name] = field.type === 'upload' ? (input && typeof input === 'object' ? input.id || null : input || null)
+        : field.type === 'richtext' ? richText(input)
         : field.type === 'number' ? (input === '' || input === null ? null : Number(input))
           : field.type === 'list' ? (typeof input === 'string' ? input.split(',').map((label: string) => label.trim()).filter(Boolean).map((label: string) => ({ label })) : input)
             : input

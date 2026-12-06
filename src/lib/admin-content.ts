@@ -1,4 +1,4 @@
-export type AdminFieldType = 'text' | 'textarea' | 'number' | 'date' | 'email' | 'url' | 'select' | 'checkbox' | 'list' | 'richtext' | 'publish'
+export type AdminFieldType = 'text' | 'textarea' | 'number' | 'date' | 'email' | 'url' | 'select' | 'checkbox' | 'list' | 'richtext' | 'publish' | 'upload'
 
 export type AdminField = {
   name: string
@@ -8,6 +8,7 @@ export type AdminField = {
   required?: boolean
   help?: string
   options?: { label: string; value: string }[]
+  accept?: string
 }
 
 export type AdminSection = {
@@ -34,6 +35,8 @@ export const adminSections: AdminSection[] = [
       { name: 'professionalTitle', label: 'المسمى المهني', type: 'text', localized: true, required: true },
       { name: 'introduction', label: 'نبذة تعريفية', type: 'textarea', localized: true },
       { name: 'qualification', label: 'المؤهل العلمي', type: 'text', localized: true },
+      { name: 'portrait', label: 'الصورة الشخصية التي تظهر في الموقع', type: 'upload', accept: 'image/*', help: 'ارفع صورة مناسبة وواضحة.' },
+      { name: 'cvPdf', label: 'ملف السيرة الذاتية PDF', type: 'upload', accept: 'application/pdf', help: 'يظهر رابط تحميله في صفحة السيرة الذاتية.' },
       { name: 'teachingStartYear', label: 'سنة بدء التدريس', type: 'number' },
       { name: 'universityCoursesTaught', label: 'عدد المساقات الجامعية', type: 'number' },
       { name: 'verifiedDoctoralTitle', label: 'المؤهل الدكتوراه موثّق', type: 'checkbox', help: 'فعّل هذا الخيار فقط بعد التحقق من المؤهل.' },
@@ -45,7 +48,7 @@ export const adminSections: AdminSection[] = [
     ],
   },
   {
-    slug: 'pages', title: 'صفحات الموقع', description: 'أنشئ صفحة إضافية بعنوان ومقدمة ومحتوى بسيط.', collection: 'pages', primary: 'title', secondary: 'slug',
+    slug: 'pages', title: 'صفحات إضافية', description: 'أنشئ صفحات مستقلة إضافية. محتوى المشاريع والإنجازات والمكتبة يُدار من أقسامه الخاصة.', collection: 'pages', create: true, primary: 'title', secondary: 'slug',
     fields: [
       { name: 'title', label: 'عنوان الصفحة', type: 'text', localized: true, required: true },
       { name: 'slug', label: 'رابط الصفحة المختصر', type: 'text', required: true, help: 'اكتب أحرفًا إنجليزية صغيرة وأرقامًا وشرطة.' },
@@ -56,7 +59,7 @@ export const adminSections: AdminSection[] = [
     ],
   },
   {
-    slug: 'projects', title: 'المشاريع', description: 'أضف أعمالًا ومشاريع مهنية لتظهر في الموقع.', collection: 'projects', primary: 'title', secondary: 'summary',
+    slug: 'projects', title: 'المشاريع', description: 'أضف أعمالًا ومشاريع مهنية لتظهر في الموقع.', collection: 'projects', create: true, primary: 'title', secondary: 'summary',
     fields: [
       { name: 'title', label: 'اسم المشروع', type: 'text', localized: true, required: true },
       { name: 'slug', label: 'الرابط المختصر', type: 'text', required: true },
@@ -66,12 +69,13 @@ export const adminSections: AdminSection[] = [
       { name: 'year', label: 'السنة', type: 'number' },
       { name: 'role', label: 'الدور في المشروع', type: 'text', localized: true },
       { name: 'technologies', label: 'الموضوعات أو المهارات', type: 'list', help: 'افصل كل عنصر بفاصلة.' },
+      { name: 'cover', label: 'صورة المشروع', type: 'upload', accept: 'image/*', help: 'ارفع صورة تمثّل هذا المشروع.' },
       { name: 'isFeatured', label: 'إظهاره كمشروع بارز', type: 'checkbox' },
       publication,
     ],
   },
   {
-    slug: 'achievements', title: 'الإنجازات', description: 'أضف شهادات أو جوائز أو إنجازات موثّقة.', collection: 'achievements', primary: 'title', secondary: 'issuer',
+    slug: 'achievements', title: 'الإنجازات', description: 'أضف شهادات أو جوائز أو إنجازات موثّقة.', collection: 'achievements', create: true, primary: 'title', secondary: 'issuer',
     fields: [
       { name: 'type', label: 'نوع الإنجاز', type: 'select', required: true, options: [{ label: 'إنجاز', value: 'achievement' }, { label: 'شهادة', value: 'certificate' }, { label: 'جائزة', value: 'award' }, { label: 'محطة مهنية', value: 'milestone' }] },
       { name: 'title', label: 'عنوان الإنجاز', type: 'text', localized: true, required: true },
@@ -79,6 +83,7 @@ export const adminSections: AdminSection[] = [
       { name: 'issuer', label: 'الجهة المانحة', type: 'text', localized: true },
       { name: 'date', label: 'التاريخ', type: 'date', required: true },
       { name: 'publicUrl', label: 'رابط إثبات أو مرجع', type: 'url' },
+      { name: 'proof', label: 'صورة الشهادة أو الإثبات', type: 'upload', accept: 'image/*,application/pdf' },
       { name: 'metricValue', label: 'قيمة رقمية موثقة (اختياري)', type: 'number' },
       { name: 'metricLabel', label: 'وصف الرقم', type: 'text', localized: true },
       { name: 'metricSuffix', label: 'لاحقة الرقم', type: 'text' },
@@ -87,7 +92,7 @@ export const adminSections: AdminSection[] = [
     ],
   },
   {
-    slug: 'library-items', title: 'المكتبة', description: 'أضف كتابًا أو مرجعًا أو مادة تعليمية مرخّصة.', collection: 'library-items', primary: 'title', secondary: 'author',
+    slug: 'library-items', title: 'المكتبة', description: 'أضف كتابًا أو مرجعًا أو مادة تعليمية مرخّصة.', collection: 'library-items', create: true, primary: 'title', secondary: 'author',
     fields: [
       { name: 'title', label: 'عنوان المورد', type: 'text', localized: true, required: true },
       { name: 'slug', label: 'الرابط المختصر', type: 'text', required: true },
@@ -100,17 +105,20 @@ export const adminSections: AdminSection[] = [
       { name: 'year', label: 'السنة', type: 'number' },
       { name: 'sourceType', label: 'مصدر المورد', type: 'select', required: true, options: [{ label: 'رابط خارجي', value: 'link' }, { label: 'ملف مرخّص', value: 'file' }] },
       { name: 'externalUrl', label: 'رابط المورد', type: 'url', help: 'حاليًا استخدم رابطًا خارجيًا. إدارة رفع الملفات ستظهر ضمن قسم الوسائط.' },
+      { name: 'cover', label: 'غلاف الكتاب أو المورد', type: 'upload', accept: 'image/*' },
+      { name: 'file', label: 'ملف الكتاب أو المادة (PDF)', type: 'upload', accept: 'application/pdf', help: 'ارفع فقط الملفات التي تملك حق مشاركتها.' },
       { name: 'rightsConfirmed', label: 'أؤكد امتلاك حق النشر أو المشاركة', type: 'checkbox', required: true },
       { name: 'showDownloadCount', label: 'إظهار عدد التنزيلات', type: 'checkbox' },
       publication,
     ],
   },
   {
-    slug: 'videos', title: 'المحاضرات والفيديوهات', description: 'أضف فيديو يوتيوب أو محاضرة إلى الموقع.', collection: 'videos', primary: 'title', secondary: 'course',
+    slug: 'videos', title: 'المحاضرات والفيديوهات', description: 'أضف فيديو يوتيوب أو محاضرة إلى الموقع.', collection: 'videos', create: true, primary: 'title', secondary: 'course',
     fields: [
       { name: 'title', label: 'عنوان المحاضرة', type: 'text', localized: true, required: true },
       { name: 'description', label: 'وصف المحاضرة', type: 'textarea', localized: true },
       { name: 'youtubeId', label: 'معرّف فيديو YouTube', type: 'text', required: true },
+      { name: 'thumbnail', label: 'صورة غلاف الفيديو', type: 'upload', accept: 'image/*' },
       { name: 'course', label: 'المساق', type: 'text', localized: true },
       { name: 'series', label: 'السلسلة', type: 'text', localized: true },
       { name: 'viewCount', label: 'عدد المشاهدات (اختياري)', type: 'number' },
@@ -118,7 +126,7 @@ export const adminSections: AdminSection[] = [
     ],
   },
   {
-    slug: 'cv-entries', title: 'السيرة الذاتية', description: 'أضف التعليم والخبرات والتدريب والمهارات.', collection: 'cv-entries', primary: 'title', secondary: 'organization',
+    slug: 'cv-entries', title: 'السيرة الذاتية', description: 'أضف التعليم والخبرات والتدريب والمهارات.', collection: 'cv-entries', create: true, primary: 'title', secondary: 'organization',
     fields: [
       { name: 'section', label: 'القسم', type: 'select', required: true, options: [{ label: 'التعليم', value: 'education' }, { label: 'الخبرة المهنية', value: 'experience' }, { label: 'التدريس', value: 'teaching' }, { label: 'التدريب', value: 'training' }, { label: 'المهارات', value: 'skills' }, { label: 'الشهادات', value: 'certificates' }, { label: 'اللغات', value: 'languages' }] },
       { name: 'title', label: 'المسمى أو المؤهل', type: 'text', localized: true, required: true },
@@ -131,7 +139,7 @@ export const adminSections: AdminSection[] = [
     ],
   },
   {
-    slug: 'faqs', title: 'الأسئلة الشائعة', description: 'أضف الأسئلة والأجوبة التي يحتاجها زوار الموقع.', collection: 'faqs', primary: 'question', secondary: 'category',
+    slug: 'faqs', title: 'الأسئلة الشائعة', description: 'أضف الأسئلة والأجوبة التي يحتاجها زوار الموقع.', collection: 'faqs', create: true, primary: 'question', secondary: 'category',
     fields: [
       { name: 'question', label: 'السؤال', type: 'text', localized: true, required: true },
       { name: 'answer', label: 'الإجابة', type: 'richtext', localized: true, required: true },

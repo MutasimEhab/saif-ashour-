@@ -83,6 +83,7 @@ const getPublicProfileCached = unstable_cache(async (locale: Locale) => {
     universityCoursesTaught: null,
     verifiedDoctoralTitle: false,
     portrait: null,
+    cvPdf: null,
     email: null,
     whatsapp: null,
     socialLinks: [],
@@ -94,6 +95,7 @@ const getPublicProfileCached = unstable_cache(async (locale: Locale) => {
       slug: 'profile',
       locale,
       fallbackLocale: 'ar',
+      depth: 1,
       overrideAccess: false,
     })
     return { ...fallback, ...profile }

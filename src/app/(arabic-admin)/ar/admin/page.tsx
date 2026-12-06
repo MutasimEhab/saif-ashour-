@@ -7,7 +7,7 @@ type PortalUser = { id: number; name?: string | null; email: string; username?: 
 
 const sections = [
   { title: 'الملف الشخصي', subtitle: 'الاسم، الصورة، النبذة وبيانات التواصل', href: '/ar/admin/profile', slug: 'profile', global: true },
-  { title: 'الصفحات', subtitle: 'الرئيسية وصفحات الموقع', href: '/ar/admin/pages', slug: 'pages' },
+  { title: 'صفحات إضافية', subtitle: 'إنشاء صفحات مستقلة جديدة', href: '/ar/admin/pages', slug: 'pages' },
   { title: 'المشاريع', subtitle: 'الأعمال والمشاريع المهنية', href: '/ar/admin/projects', slug: 'projects' },
   { title: 'الإنجازات', subtitle: 'الشهادات والجوائز والمحطات', href: '/ar/admin/achievements', slug: 'achievements' },
   { title: 'المكتبة', subtitle: 'الكتب والمراجع والمواد التعليمية', href: '/ar/admin/library-items', slug: 'library-items' },

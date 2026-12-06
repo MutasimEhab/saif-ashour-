@@ -2133,6 +2133,7 @@ export interface Profile {
    * Use an approved portrait and add alternative text.
    */
   portrait?: (number | null) | Media;
+  cvPdf?: (number | null) | Media;
   /**
    * Only enable after the owner confirms and provides a verified doctoral qualification.
    */
@@ -2216,6 +2217,7 @@ export interface ProfileSelect<T extends boolean = true> {
   introduction?: T;
   qualification?: T;
   portrait?: T;
+  cvPdf?: T;
   verifiedDoctoralTitle?: T;
   teachingStartYear?: T;
   universityCoursesTaught?: T;

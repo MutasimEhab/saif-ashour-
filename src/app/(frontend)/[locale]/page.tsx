@@ -23,6 +23,7 @@ export default async function HomePage({ params }: Props) {
   const locale = raw
   const t = copy[locale]
   const profile = await getPublicProfile(locale)
+  const portrait = profile.portrait && typeof profile.portrait === 'object' ? profile.portrait : null
   const [projects, library] = await Promise.all([
     findPublished<Record<string, any>>('projects', locale, 3),
     findPublished<Record<string, any>>('library-items', locale, 3),
@@ -45,9 +46,11 @@ export default async function HomePage({ params }: Props) {
             <a className="scroll-cue" href="#focus"><span>{locale === 'ar' ? 'اكتشف المنصة' : 'Explore the platform'}</span><ArrowDown size={15} /></a>
           </div>
           <aside className="hero-aside" aria-label={t.qualificationLabel} data-reveal>
-            <div className="portrait-placeholder">
-              <div className="portrait-initials" aria-hidden="true">س ش</div>
-              <p>{t.portraitNote}</p>
+            <div className={`portrait-placeholder${portrait?.url ? ' portrait-placeholder--has-image' : ''}`}>
+              {portrait?.url ? <img className="portrait-photo" src={portrait.url} alt={portrait.alt || (locale === 'ar' ? 'الصورة الشخصية' : 'Portrait')} /> : <>
+                <div className="portrait-initials" aria-hidden="true">س ش</div>
+                <p>{t.portraitNote}</p>
+              </>}
               <span className="portrait-corner portrait-corner-a" />
               <span className="portrait-corner portrait-corner-b" />
             </div>

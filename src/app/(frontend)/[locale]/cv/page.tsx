@@ -17,6 +17,7 @@ export default async function CVPage({ params }: { params: Promise<{ locale: str
   const locale = raw
   const t = copy[locale]
   const [profile, entries] = await Promise.all([getPublicProfile(locale), findPublished<Record<string, any>>('cv-entries', locale, 100)])
+  const cvPdf = profile.cvPdf && typeof profile.cvPdf === 'object' ? profile.cvPdf : null
   const sectionNames: Record<string, string> = locale === 'ar' ? {
     education: 'التعليم والمؤهلات', experience: 'الخبرة المهنية', teaching: 'الخبرة الأكاديمية', training: 'التدريب', skills: 'المهارات', certificates: 'الشهادات', languages: 'اللغات',
   } : {
@@ -33,6 +34,6 @@ export default async function CVPage({ params }: { params: Promise<{ locale: str
       {(profile.teachingStartYear || profile.universityCoursesTaught) && <div className="cv-facts">{profile.teachingStartYear && <span>{locale === 'ar' ? `التدريس الجامعي منذ ${profile.teachingStartYear}` : `University teaching since ${profile.teachingStartYear}`}</span>}{profile.universityCoursesTaught && <span>{locale === 'ar' ? `${profile.universityCoursesTaught} مقررًا جامعيًا` : `${profile.universityCoursesTaught} university courses taught`}</span>}</div>}
     </section>}
     {groups.length ? <div className="cv-groups">{groups.map((group) => <section className="cv-group" key={group.key}><h2>{group.label}</h2><div className="cv-timeline">{group.items.map((item) => <article className="cv-entry" key={item.id}><span className="timeline-dot" /><div><h3>{item.title}</h3>{item.organization && <p className="cv-org">{item.organization}{item.location ? ` · ${item.location}` : ''}</p>}{item.description && <p>{item.description}</p>}</div></article>)}</div></section>)}</div> : <div className="empty-state"><h3>{t.emptyTitle}</h3><p>{t.emptyText}</p></div>}
-    <div className="cv-download-note"><Download size={18} /><p>{locale === 'ar' ? 'نسختا PDF العربية والإنجليزية ستظهران هنا بعد إضافتهما من لوحة التحكم.' : 'Arabic and English PDF copies will appear here after they are added in the dashboard.'}</p></div>
+    {cvPdf?.url ? <a className="cv-download-note cv-download-link" href={cvPdf.url} target="_blank" rel="noreferrer"><Download size={18} /><span>{locale === 'ar' ? 'تحميل السيرة الذاتية بصيغة PDF' : 'Download CV as PDF'}</span></a> : <div className="cv-download-note"><Download size={18} /><p>{locale === 'ar' ? 'ارفع ملف PDF من لوحة التحكم ← الملف الشخصي ← ملف السيرة الذاتية.' : 'Upload a PDF from Dashboard → Profile → CV file.'}</p></div>}
   </PageBody></>
 }

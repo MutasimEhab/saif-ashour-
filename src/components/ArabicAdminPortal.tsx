@@ -13,7 +13,7 @@ const sectionIcons: Record<string, LucideIcon> = {
   inquiries: Mail, media: FileImage,
 }
 const sectionGroups = [
-  { title: 'معلومات الموقع', subtitle: 'إعداد الهوية والصفحات الأساسية', slugs: ['profile', 'pages'] },
+  { title: 'معلومات الموقع', subtitle: 'إعداد الهوية وإنشاء صفحات إضافية', slugs: ['profile', 'pages'] },
   { title: 'الملف الأكاديمي والمهني', subtitle: 'أعمالك وإنجازاتك وخبراتك', slugs: ['projects', 'achievements', 'cv-entries'] },
   { title: 'المكتبة والتواصل', subtitle: 'المواد التعليمية والرسائل الواردة', slugs: ['library-items', 'videos', 'faqs', 'inquiries', 'media'] },
 ]
@@ -188,7 +188,7 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
         <div className="admin-content">
           <section className="admin-welcome">
             <div><span className="admin-kicker"><Sparkles size={14} /> مساحة إدارة الموقع</span><h2>أهلًا {user.name || 'بك'}، خلّينا نرتّب موقعك 👋</h2><p>من هون بتحدّث بياناتك، تضيف محتواك، وتراجع الرسائل من مكان واحد.</p></div>
-            <div className="admin-welcome-actions"><a href="/ar/admin/profile"><UserRound size={16} /> تحديث الملف الشخصي <ArrowLeft size={15} /></a><a className="admin-welcome-secondary" href="/ar/admin/projects"><span>＋</span> أضف مشروعًا</a><div className="admin-welcome-seal" aria-hidden="true">س</div></div>
+            <div className="admin-welcome-actions"><a href="/ar/admin/profile"><UserRound size={16} /> تحديث الملف الشخصي <ArrowLeft size={15} /></a><a className="admin-welcome-secondary" href="/ar/admin/media"><FileImage size={16} /> ارفع صورة أو ملفًا</a><a className="admin-welcome-secondary" href="/ar/admin/cv-entries"><FileText size={16} /> أضف للسيرة الذاتية</a><a className="admin-welcome-secondary" href="/ar/admin/achievements"><GraduationCap size={16} /> أضف إنجازًا</a><a className="admin-welcome-secondary" href="/ar/admin/library-items"><BookOpen size={16} /> أضف للمكتبة</a><div className="admin-welcome-seal" aria-hidden="true">س</div></div>
           </section>
           <section className="admin-stats" aria-label="إحصائيات الموقع">
             <article className="admin-stat"><span className="admin-stat-icon admin-stat-icon--green"><Activity size={18} /></span><span className="admin-stat-label">إجمالي عناصر المحتوى</span><strong>{contentCount}</strong><small>عبر أقسام الموقع</small></article>
@@ -202,7 +202,7 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
                 {visibleSections.length === 0 && <p className="admin-empty-search">ما لقينا قسم بهذا الاسم.</p>}
               </div>
             </section>
-            <aside className="admin-panel admin-guide-panel"><span className="admin-guide-icon"><Sparkles size={18} /></span><span className="admin-kicker">مسار البدء المقترح</span><h2>خلّي موقعك جاهزًا</h2><p>امشِ على هذه الخطوات بالترتيب، وكل خطوة بتوصلك للقسم المناسب:</p><ol><li><span>١</span><a href="/ar/admin/profile">حدّث الاسم والصورة وبيانات التواصل.</a></li><li><span>٢</span><a href="/ar/admin/pages">راجع الصفحات الرئيسية للموقع.</a></li><li><span>٣</span><a href="/ar/admin/projects">أضف مشروعًا أو إنجازًا جديدًا.</a></li><li><span>٤</span><a href="/ar/admin/inquiries">تابع رسائل الزوار.</a></li></ol><a href="/ar" target="_blank" rel="noreferrer" className="admin-guide-link">افتح الموقع للمعاينة <ArrowLeft size={15} /></a></aside>
+            <aside className="admin-panel admin-guide-panel"><span className="admin-guide-icon"><Sparkles size={18} /></span><span className="admin-kicker">مسار البدء المقترح</span><h2>خلّي موقعك جاهزًا</h2><p>كل خطوة تفتح لك القسم المناسب. ما عندك بيانات حاليًا؟ أضف بياناتك الحقيقية وسيظهر زر إضافة داخل القائمة.</p><ol><li><span>١</span><a href="/ar/admin/profile">أضف صورتك ونبذتك من الملف الشخصي.</a></li><li><span>٢</span><a href="/ar/admin/cv-entries">أضف التعليم والخبرات في السيرة الذاتية.</a></li><li><span>٣</span><a href="/ar/admin/achievements">أضف الإنجازات وأرقامها الموثقة.</a></li><li><span>٤</span><a href="/ar/admin/library-items">أضف الكتب والمواد إلى المكتبة.</a></li></ol><a href="/ar" target="_blank" rel="noreferrer" className="admin-guide-link">افتح الموقع للمعاينة <ArrowLeft size={15} /></a></aside>
           </div>
           <footer className="admin-footer"><span>منصة سيف عاشور الأكاديمية والمهنية</span><span>محتواك محفوظ في قاعدة بيانات الموقع</span></footer>
         </div>

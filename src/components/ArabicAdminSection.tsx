@@ -31,6 +31,7 @@ export default function ArabicAdminSection({ section }: { section: AdminSection 
   const [search, setSearch] = useState('')
   const [editing, setEditing] = useState<RecordValue | null>(null)
   const [file, setFile] = useState<File | null>(null)
+  const [uploadFiles, setUploadFiles] = useState<Record<string, File>>({})
 
   async function load() {
     setLoading(true); setError('')
@@ -56,16 +57,29 @@ export default function ArabicAdminSection({ section }: { section: AdminSection 
   function startNew() {
     const values: RecordValue = { _status: 'draft' }
     for (const field of section.fields) values[field.name] = emptyValue(field)
-    setEditing(values); setFile(null); setError(''); setNotice('')
+    setEditing(values); setFile(null); setUploadFiles({}); setError(''); setNotice('')
   }
 
-  function startEdit(doc: RecordValue) { setEditing({ ...doc }); setFile(null); setError(''); setNotice('') }
+  function startEdit(doc: RecordValue) { setEditing({ ...doc }); setFile(null); setUploadFiles({}); setError(''); setNotice('') }
 
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!editing) return
     setBusy(true); setError(''); setNotice('')
     try {
+      const values = { ...editing }
+      for (const [fieldName, selectedFile] of Object.entries(uploadFiles)) {
+        const form = new FormData()
+        const label = selectedFile.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 120) || 'ملف مرفوع'
+        form.set('file', selectedFile)
+        form.set('altAr', label)
+        form.set('altEn', label)
+        const mediaResponse = await fetch('/api/admin/content/media', { method: 'POST', body: form })
+        const mediaResult = await mediaResponse.json()
+        if (!mediaResponse.ok) throw new Error(mediaResult.error || `تعذر رفع الملف: ${selectedFile.name}`)
+        values[fieldName] = mediaResult.doc.id
+      }
+
       let response: Response
       if (section.slug === 'media' && file) {
         const form = new FormData()
@@ -74,12 +88,12 @@ export default function ArabicAdminSection({ section }: { section: AdminSection 
       } else {
         const method = section.global ? 'PATCH' : editing.id ? 'PATCH' : 'POST'
         const query = editing.id ? `?id=${encodeURIComponent(editing.id)}` : ''
-        response = await fetch(`/api/admin/content/${section.slug}${query}`, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(editing) })
+        response = await fetch(`/api/admin/content/${section.slug}${query}`, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values) })
       }
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || 'تعذر حفظ التعديلات.')
       setNotice('تم حفظ التغييرات بنجاح.')
-      setEditing(null); setFile(null); await load(); router.refresh()
+      setEditing(null); setFile(null); setUploadFiles({}); await load(); router.refresh()
     } catch (saveError) { setError(saveError instanceof Error ? saveError.message : 'تعذر حفظ التغييرات.') }
     finally { setBusy(false) }
   }
@@ -99,6 +113,15 @@ export default function ArabicAdminSection({ section }: { section: AdminSection 
   }
 
   function setField(name: string, value: any) { setEditing((current) => current ? { ...current, [name]: value } : current) }
+  function renderUpload(field: AdminField, value: any) {
+    const selected = uploadFiles[field.name]
+    const currentName = value && typeof value === 'object' ? value.filename : ''
+    return <div className="section-upload-control">
+      {(selected?.name || currentName) && <div className="section-upload-current"><FileImage size={16} /><span>{selected?.name || currentName}</span>{!selected && <button type="button" onClick={() => setField(field.name, null)}>إزالة</button>}</div>}
+      <input type="file" accept={field.accept || '*/*'} onChange={(event) => setUploadFiles((current) => ({ ...current, [field.name]: event.target.files?.[0] || current[field.name] }))} />
+      <small>{field.help || 'اختر ملفًا من جهازك. الحد الأعلى 15 ميغابايت.'} {selected && 'سيُرفع الملف عند حفظ التغييرات.'}</small>
+    </div>
+  }
   async function signOut() { await fetch('/api/users/logout', { method: 'POST', credentials: 'same-origin' }); router.push('/ar/admin'); router.refresh() }
 
   function renderInput(field: AdminField) {
@@ -108,6 +131,7 @@ export default function ArabicAdminSection({ section }: { section: AdminSection 
   }
 
   function renderControl(field: AdminField, value: any, onChange: (value: any) => void, locale: string) {
+    if (field.type === 'upload') return renderUpload(field, value)
     if (field.type === 'checkbox') return <span className="section-checkbox"><input type="checkbox" checked={Boolean(value)} onChange={(event) => onChange(event.target.checked)} />فعّل هذا الخيار</span>
     if (field.type === 'select') return <select required={field.required} value={value || ''} onChange={(event) => onChange(event.target.value)}><option value="">اختر…</option>{field.options?.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>
     const multiline = field.type === 'textarea' || field.type === 'richtext'
@@ -126,7 +150,7 @@ export default function ArabicAdminSection({ section }: { section: AdminSection 
     <div className="admin-main"><header className="admin-topbar"><div><span className="admin-breadcrumb"><a href="/ar/admin">لوحة التحكم</a><ArrowRight size={13} /> إدارة المحتوى</span><h1>{section.title}</h1></div><a href="/ar" target="_blank" rel="noreferrer" className="admin-preview"><ExternalLink size={15} /> معاينة الموقع</a></header><div className="admin-content section-content">
       <section className="section-intro"><div><span className="admin-kicker"><Sparkles size={14} /> مساحة تحرير الموقع</span><h2>{section.title}</h2><p>{section.description}</p></div><div className="section-intro-count"><strong>{section.global ? 'إعدادات' : docs.length}</strong><span>{section.global ? 'ملف الموقع' : 'عنصر محفوظ'}</span></div></section>
       {notice && <div className="section-alert section-alert--success"><Check size={16} />{notice}<button onClick={() => setNotice('')} aria-label="إغلاق"><X size={15} /></button></div>}
-      {section.global ? <section className="section-panel"><div className="section-panel-heading"><div><span className="admin-kicker">بيانات الموقع الأساسية</span><h2>عدّل المعلومات التي تظهر للزوار</h2></div><button className="section-primary" onClick={() => startEdit(global || Object.fromEntries(section.fields.map((field) => [field.name, emptyValue(field)])))}><Pencil size={15} /> تعديل البيانات</button></div>{loading ? <div className="section-loading"><LoaderCircle className="spin" /> جارٍ تحميل البيانات…</div> : error ? <div className="section-load-error"><p>{error}</p><button className="section-cancel" onClick={() => void load()}>إعادة المحاولة</button></div> : <div className="section-profile-preview"><strong>{global?.displayName?.ar || 'أضف اسمك هنا'}</strong><span>{global?.professionalTitle?.ar || 'المسمى المهني'}</span><p>{global?.introduction?.ar || 'اكتب نبذة تعريفية تظهر في الموقع.'}</p><span dir="ltr">{global?.email || 'البريد الإلكتروني'}</span></div>}</section> : <section className="section-panel"><div className="section-panel-heading"><div><span className="admin-kicker">المحتوى المحفوظ</span><h2>كل العناصر في هذا القسم</h2></div>{section.create && <button className="section-primary" onClick={startNew}><Plus size={16} /> إضافة عنصر</button>}</div><div className="section-tools"><label className="section-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="ابحث في المحتوى…" /></label><span>{docs.length} عنصر</span></div>{loading ? <div className="section-loading"><LoaderCircle className="spin" /> جارٍ تحميل المحتوى…</div> : error ? <div className="section-load-error"><p>تعذر تحميل القائمة: {error}</p><button className="section-cancel" onClick={() => void load()}>إعادة المحاولة</button></div> : shownDocs.length ? <div className="section-record-list">{shownDocs.map((doc) => <article className="section-record" key={doc.id}><div className="section-record-icon">{section.slug === 'media' ? <FileImage size={19} /> : <span>{recordName(doc).slice(0,1)}</span>}</div><div className="section-record-main"><h3>{recordName(doc)}</h3><p>{typeof doc[section.secondary || ''] === 'object' ? doc[section.secondary || '']?.ar || doc[section.secondary || '']?.en : doc[section.secondary || '']}</p><span className={`section-status ${doc._status === 'published' ? 'section-status--published' : ''}`}>{doc._status === 'published' ? 'منشور' : 'مسودة'}</span></div><div className="section-record-actions"><button onClick={() => startEdit(doc)} aria-label="تعديل"><Pencil size={16} /></button>{section.remove && <button className="section-delete" onClick={() => remove(doc)} aria-label="حذف"><Trash2 size={16} /></button>}</div></article>)}</div> : <div className="section-empty"><span><FileImage size={23} /></span><h3>{section.slug === 'inquiries' ? 'ما وصلت رسائل من الزوار لسه' : 'القائمة جاهزة لاستقبال بياناتك'}</h3><p>{section.slug === 'inquiries' ? 'رسائل نموذج التواصل ستظهر تلقائيًا هنا بعد إرسالها من الموقع.' : 'ما في سجلات محفوظة في هذا القسم حاليًا. أضف بياناتك الحقيقية، وأي عنصر تنشره سيظهر للزوار.'}</p>{section.create && <button className="section-primary" onClick={startNew}><Plus size={16} /> إضافة أول عنصر</button>}</div>}</section>}
+      {section.global ? <section className="section-panel"><div className="section-panel-heading"><div><span className="admin-kicker">بيانات الموقع الأساسية</span><h2>عدّل المعلومات التي تظهر للزوار</h2></div><button className="section-primary" onClick={() => startEdit(global || Object.fromEntries(section.fields.map((field) => [field.name, emptyValue(field)])))}><Pencil size={15} /> تعديل البيانات</button></div>{loading ? <div className="section-loading"><LoaderCircle className="spin" /> جارٍ تحميل البيانات…</div> : error ? <div className="section-load-error"><p>{error}</p><button className="section-cancel" onClick={() => void load()}>إعادة المحاولة</button></div> : <div className="section-profile-preview">{global?.portrait?.url && <img src={global.portrait.url} alt={global.portrait.alt || 'الصورة الشخصية'} />}<strong>{global?.displayName?.ar || 'أضف اسمك هنا'}</strong><span>{global?.professionalTitle?.ar || 'المسمى المهني'}</span><p>{global?.introduction?.ar || 'اكتب نبذة تعريفية تظهر في الموقع.'}</p><span dir="ltr">{global?.email || 'البريد الإلكتروني'}</span></div>}</section> : <section className="section-panel"><div className="section-panel-heading"><div><span className="admin-kicker">المحتوى المحفوظ</span><h2>كل العناصر في هذا القسم</h2></div>{section.create && <button className="section-primary" onClick={startNew}><Plus size={16} /> إضافة عنصر</button>}</div><div className="section-tools"><label className="section-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="ابحث في المحتوى…" /></label><span>{docs.length} عنصر</span></div>{loading ? <div className="section-loading"><LoaderCircle className="spin" /> جارٍ تحميل المحتوى…</div> : error ? <div className="section-load-error"><p>تعذر تحميل القائمة: {error}</p><button className="section-cancel" onClick={() => void load()}>إعادة المحاولة</button></div> : shownDocs.length ? <div className="section-record-list">{shownDocs.map((doc) => <article className="section-record" key={doc.id}><div className="section-record-icon">{section.slug === 'media' ? <FileImage size={19} /> : <span>{recordName(doc).slice(0,1)}</span>}</div><div className="section-record-main"><h3>{recordName(doc)}</h3><p>{typeof doc[section.secondary || ''] === 'object' ? doc[section.secondary || '']?.ar || doc[section.secondary || '']?.en : doc[section.secondary || '']}</p><span className={`section-status ${doc._status === 'published' ? 'section-status--published' : ''}`}>{doc._status === 'published' ? 'منشور' : 'مسودة'}</span></div><div className="section-record-actions"><button onClick={() => startEdit(doc)} aria-label="تعديل"><Pencil size={16} /></button>{section.remove && <button className="section-delete" onClick={() => remove(doc)} aria-label="حذف"><Trash2 size={16} /></button>}</div></article>)}</div> : <div className="section-empty"><span><FileImage size={23} /></span><h3>{section.slug === 'inquiries' ? 'ما وصلت رسائل من الزوار لسه' : 'القائمة جاهزة لاستقبال بياناتك'}</h3><p>{section.slug === 'inquiries' ? 'رسائل نموذج التواصل ستظهر تلقائيًا هنا بعد إرسالها من الموقع.' : 'ما في سجلات محفوظة في هذا القسم حاليًا. أضف بياناتك الحقيقية، وأي عنصر تنشره سيظهر للزوار.'}</p>{section.create && <button className="section-primary" onClick={startNew}><Plus size={16} /> إضافة أول عنصر</button>}</div>}</section>}
       <footer className="admin-footer"><a href="/ar/admin">العودة إلى لوحة التحكم</a><span>تُحفظ البيانات في قاعدة بيانات الموقع</span></footer>
     </div></div>
     {editing && <div className="admin-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) setEditing(null) }}><section className="section-editor" role="dialog" aria-modal="true" aria-labelledby="section-editor-title"><header className="section-editor-head"><div><span className="admin-kicker">تحرير المحتوى</span><h2 id="section-editor-title">{section.global ? 'تعديل بيانات الملف الشخصي' : editing.id ? 'تعديل العنصر' : 'إضافة عنصر جديد'}</h2></div><button type="button" onClick={() => setEditing(null)} aria-label="إغلاق"><X size={19} /></button></header><form className="section-editor-form" onSubmit={save}>{section.slug === 'media' && <label className="section-form-field"><span>الملف المراد رفعه *</span><input type="file" required={!editing.id} onChange={(event) => setFile(event.target.files?.[0] || null)} /><small>الحد الأقصى 15 ميغابايت. تأكد من امتلاك حق استخدام هذا الملف.</small></label>}{section.fields.map(renderInput)}{error && <div className="section-alert section-alert--error">{error}</div>}<footer className="section-editor-actions"><button type="button" className="section-cancel" onClick={() => setEditing(null)} disabled={busy}>إلغاء</button><button className="section-primary" disabled={busy}>{busy ? <><LoaderCircle className="spin" size={16} /> جارٍ الحفظ…</> : <><Check size={16} /> حفظ التغييرات</>}</button></footer></form></section></div>}
