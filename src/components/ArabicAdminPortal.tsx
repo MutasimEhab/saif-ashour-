@@ -12,6 +12,11 @@ const sectionIcons: Record<string, LucideIcon> = {
   'library-items': BookOpen, videos: Video, 'cv-entries': FileText, faqs: LifeBuoy,
   inquiries: Mail, media: FileImage,
 }
+const sectionGroups = [
+  { title: 'معلومات الموقع', subtitle: 'إعداد الهوية والصفحات الأساسية', slugs: ['profile', 'pages'] },
+  { title: 'الملف الأكاديمي والمهني', subtitle: 'أعمالك وإنجازاتك وخبراتك', slugs: ['projects', 'achievements', 'cv-entries'] },
+  { title: 'المكتبة والتواصل', subtitle: 'المواد التعليمية والرسائل الواردة', slugs: ['library-items', 'videos', 'faqs', 'inquiries', 'media'] },
+]
 
 export default function ArabicAdminPortal({ user, sections }: { user: User; sections: Section[] }) {
   const router = useRouter()
@@ -59,6 +64,7 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
   }
 
   const visibleSections = sections.filter((section) => `${section.title} ${section.subtitle}`.includes(search.trim()))
+  const visibleGroups = sectionGroups.map((group) => ({ ...group, sections: visibleSections.filter((section) => group.slugs.includes(section.slug)) })).filter((group) => group.sections.length)
   const contentCount = sections.reduce((total, section) => total + (section.global ? 0 : section.count || 0), 0)
   const inquiryCount = sections.find((section) => section.slug === 'inquiries')?.count || 0
   const libraryCount = sections.find((section) => section.slug === 'library-items')?.count || 0
@@ -168,12 +174,9 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
         <a className="admin-brand" href="/ar"><span className="admin-brand-mark">س</span><span>سيف عاشور<small>إدارة الموقع</small></span></a>
         <div className="admin-side-label">القائمة الرئيسية</div>
         <a className="admin-side-link admin-side-link--active" href="/ar/admin"><LayoutDashboard size={17} />نظرة عامة</a>
-        <div className="admin-side-label admin-side-label--spaced">إدارة المحتوى</div>
+        <div className="admin-side-label admin-side-label--spaced">إدارة الموقع</div>
         <nav className="admin-side-nav" aria-label="أقسام الموقع">
-          {sections.map((section) => {
-            const Icon = sectionIcons[section.slug] || FileText
-            return <a className="admin-side-link" href={section.href} key={section.slug}><Icon size={16} /><span>{section.title}</span>{!section.global && <small>{section.count ?? '—'}</small>}</a>
-          })}
+          {sectionGroups.map((group) => <div className="admin-nav-group" key={group.title}><span className="admin-nav-group-title">{group.title}</span>{sections.filter((section) => group.slugs.includes(section.slug)).map((section) => { const Icon = sectionIcons[section.slug] || FileText; return <a className="admin-side-link" href={section.href} key={section.slug}><Icon size={16} /><span>{section.title}</span>{!section.global && <small>{section.count ?? 0}</small>}</a> })}</div>)}
         </nav>
         <div className="admin-sidebar-bottom"><div className="admin-secure-note"><ShieldCheck size={17} /><span>مساحة إدارة خاصة<br /><small>المحتوى محفوظ وآمن</small></span></div><button className="admin-side-logout" onClick={signOut}><LogOut size={16} />تسجيل الخروج</button></div>
       </aside>
@@ -184,8 +187,8 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
         </header>
         <div className="admin-content">
           <section className="admin-welcome">
-            <div><span className="admin-kicker"><Sparkles size={14} /> مركز إدارة الموقع الذكي</span><h2>مرحبًا بعودتك، {user.name || 'أهلًا بك'} 👋</h2><p>ابدأ من الملف الشخصي، ثم أضف محتواك وعاين كيف سيظهر للزوار.</p></div>
-            <div className="admin-welcome-actions"><a href="/ar/admin/projects"><span>＋</span> إضافة محتوى جديد</a><div className="admin-welcome-seal" aria-hidden="true">س</div></div>
+            <div><span className="admin-kicker"><Sparkles size={14} /> مساحة إدارة الموقع</span><h2>أهلًا {user.name || 'بك'}، خلّينا نرتّب موقعك 👋</h2><p>من هون بتحدّث بياناتك، تضيف محتواك، وتراجع الرسائل من مكان واحد.</p></div>
+            <div className="admin-welcome-actions"><a href="/ar/admin/profile"><UserRound size={16} /> تحديث الملف الشخصي <ArrowLeft size={15} /></a><a className="admin-welcome-secondary" href="/ar/admin/projects"><span>＋</span> أضف مشروعًا</a><div className="admin-welcome-seal" aria-hidden="true">س</div></div>
           </section>
           <section className="admin-stats" aria-label="إحصائيات الموقع">
             <article className="admin-stat"><span className="admin-stat-icon admin-stat-icon--green"><Activity size={18} /></span><span className="admin-stat-label">إجمالي عناصر المحتوى</span><strong>{contentCount}</strong><small>عبر أقسام الموقع</small></article>
@@ -194,15 +197,12 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
           </section>
           <div className="admin-dashboard-columns">
             <section className="admin-panel admin-sections-panel"><div className="admin-panel-heading"><div><span className="admin-kicker">المحتوى والإعدادات</span><h2>أقسام الموقع</h2></div><span className="admin-private-label"><i /> محدثة مباشرة</span></div>
-              <div className="admin-section-grid" aria-label="أقسام الإدارة">
-                {visibleSections.map((section) => {
-                  const Icon = sectionIcons[section.slug] || FileText
-                  return <a className="admin-section-card" href={section.href} key={section.slug}><span className="admin-card-icon"><Icon size={19} /></span><span className="admin-card-open" aria-hidden="true">↗</span><h3>{section.title}</h3><p>{section.subtitle}</p>{typeof section.count === 'number' && <span className="admin-card-count">{section.count} عنصر</span>}</a>
-                })}
+              <div className="admin-section-groups" aria-label="أقسام الإدارة">
+                {visibleGroups.map((group) => <section className="admin-section-cluster" key={group.title}><div className="admin-cluster-heading"><div><h3>{group.title}</h3><p>{group.subtitle}</p></div><span>{group.sections.length} أقسام</span></div><div className="admin-section-grid">{group.sections.map((section) => { const Icon = sectionIcons[section.slug] || FileText; return <a className="admin-section-card" href={section.href} key={section.slug}><span className="admin-card-icon"><Icon size={19} /></span><span className="admin-card-open" aria-hidden="true">↗</span><h4>{section.title}</h4><p>{section.subtitle}</p>{typeof section.count === 'number' && <span className="admin-card-count">{section.count} عناصر</span>}</a> })}</div></section>)}
                 {visibleSections.length === 0 && <p className="admin-empty-search">ما لقينا قسم بهذا الاسم.</p>}
               </div>
             </section>
-            <aside className="admin-panel admin-guide-panel"><span className="admin-guide-icon"><Sparkles size={18} /></span><span className="admin-kicker">مساعدك في البداية</span><h2>خطواتك القادمة</h2><p>رتّب محتوى الموقع بهذه الخطوات البسيطة:</p><ol><li><span>١</span> حدّث الملف الشخصي وبيانات التواصل.</li><li><span>٢</span> أضف المشاريع والإنجازات والموارد.</li><li><span>٣</span> راجع الرسائل الواردة وتابعها.</li></ol><a href="/ar/admin/profile" className="admin-guide-link">ابدأ بتحديث الملف الشخصي <ArrowLeft size={15} /></a></aside>
+            <aside className="admin-panel admin-guide-panel"><span className="admin-guide-icon"><Sparkles size={18} /></span><span className="admin-kicker">مسار البدء المقترح</span><h2>خلّي موقعك جاهزًا</h2><p>امشِ على هذه الخطوات بالترتيب، وكل خطوة بتوصلك للقسم المناسب:</p><ol><li><span>١</span><a href="/ar/admin/profile">حدّث الاسم والصورة وبيانات التواصل.</a></li><li><span>٢</span><a href="/ar/admin/pages">راجع الصفحات الرئيسية للموقع.</a></li><li><span>٣</span><a href="/ar/admin/projects">أضف مشروعًا أو إنجازًا جديدًا.</a></li><li><span>٤</span><a href="/ar/admin/inquiries">تابع رسائل الزوار.</a></li></ol><a href="/ar" target="_blank" rel="noreferrer" className="admin-guide-link">افتح الموقع للمعاينة <ArrowLeft size={15} /></a></aside>
           </div>
           <footer className="admin-footer"><span>منصة سيف عاشور الأكاديمية والمهنية</span><span>محتواك محفوظ في قاعدة بيانات الموقع</span></footer>
         </div>

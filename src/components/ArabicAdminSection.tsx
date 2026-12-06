@@ -2,11 +2,23 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { ArrowRight, Check, ChevronDown, ExternalLink, FileImage, LoaderCircle, Pencil, Plus, Search, Sparkles, Trash2, UploadCloud, X } from 'lucide-react'
+import { ArrowRight, BriefcaseBusiness, BookOpen, Check, ExternalLink, FileImage, FileText, GraduationCap, LayoutDashboard, LifeBuoy, LoaderCircle, LogOut, Mail, Pencil, Plus, Search, Sparkles, Trash2, UserRound, Video, X } from 'lucide-react'
 import type { AdminField, AdminSection } from '@/lib/admin-content'
 
 type RecordValue = Record<string, any>
 const emptyValue = (field: AdminField) => field.localized ? { ar: '', en: '' } : field.type === 'checkbox' ? false : field.type === 'publish' ? 'draft' : ''
+const sidebarGroups = [
+  { title: 'معلومات الموقع', slugs: ['profile', 'pages'] },
+  { title: 'المحتوى الأكاديمي والمهني', slugs: ['projects', 'achievements', 'cv-entries'] },
+  { title: 'المكتبة والتواصل', slugs: ['library-items', 'videos', 'faqs', 'inquiries', 'media'] },
+]
+const sidebarItems = [
+  { slug: 'profile', label: 'الملف الشخصي', icon: UserRound }, { slug: 'pages', label: 'الصفحات', icon: FileText },
+  { slug: 'projects', label: 'المشاريع', icon: BriefcaseBusiness }, { slug: 'achievements', label: 'الإنجازات', icon: GraduationCap },
+  { slug: 'cv-entries', label: 'السيرة الذاتية', icon: FileText }, { slug: 'library-items', label: 'المكتبة', icon: BookOpen },
+  { slug: 'videos', label: 'المحاضرات', icon: Video }, { slug: 'faqs', label: 'الأسئلة الشائعة', icon: LifeBuoy },
+  { slug: 'inquiries', label: 'رسائل التواصل', icon: Mail }, { slug: 'media', label: 'الصور والملفات', icon: FileImage },
+]
 
 export default function ArabicAdminSection({ section }: { section: AdminSection }) {
   const router = useRouter()
@@ -87,6 +99,7 @@ export default function ArabicAdminSection({ section }: { section: AdminSection 
   }
 
   function setField(name: string, value: any) { setEditing((current) => current ? { ...current, [name]: value } : current) }
+  async function signOut() { await fetch('/api/users/logout', { method: 'POST', credentials: 'same-origin' }); router.push('/ar/admin'); router.refresh() }
 
   function renderInput(field: AdminField) {
     if (field.type === 'publish') return <label className="section-form-field" key={field.name}><span>{field.label}</span><select value={editing?._status || 'draft'} onChange={(event) => setField('_status', event.target.value)}><option value="draft">مسودة — لا تظهر للزوار</option><option value="published">منشور — يظهر في الموقع</option></select></label>
@@ -109,7 +122,7 @@ export default function ArabicAdminSection({ section }: { section: AdminSection 
   }
 
   return <main className="arabic-admin section-admin" dir="rtl">
-    <aside className="admin-sidebar"><a className="admin-brand" href="/ar"><span className="admin-brand-mark">س</span><span>سيف عاشور<small>إدارة الموقع</small></span></a><div className="admin-side-label">القائمة الرئيسية</div><a className="admin-side-link" href="/ar/admin"><ArrowRight size={16} />نظرة عامة</a><div className="admin-side-label admin-side-label--spaced">إدارة المحتوى</div><nav className="admin-side-nav">{['profile','pages','projects','achievements','library-items','videos','cv-entries','faqs','inquiries','media'].map((slug) => { const item = section.slug === slug; const labels: Record<string,string> = {profile:'الملف الشخصي',pages:'الصفحات',projects:'المشاريع',achievements:'الإنجازات','library-items':'المكتبة',videos:'المحاضرات','cv-entries':'السيرة الذاتية',faqs:'الأسئلة الشائعة',inquiries:'رسائل التواصل',media:'الصور والملفات'}; return <a key={slug} className={`admin-side-link${item ? ' admin-side-link--active' : ''}`} href={`/ar/admin/${slug}`}>{labels[slug]}</a>})}</nav><div className="admin-sidebar-bottom"><div className="admin-secure-note"><Sparkles size={17} /><span>مساحة إدارة خاصة<br /><small>تحرير عربي واضح وآمن</small></span></div></div></aside>
+    <aside className="admin-sidebar"><a className="admin-brand" href="/ar"><span className="admin-brand-mark">س</span><span>سيف عاشور<small>إدارة الموقع</small></span></a><div className="admin-side-label">القائمة الرئيسية</div><a className="admin-side-link" href="/ar/admin"><LayoutDashboard size={16} />نظرة عامة</a><div className="admin-side-label admin-side-label--spaced">إدارة الموقع</div><nav className="admin-side-nav">{sidebarGroups.map((group) => <div className="admin-nav-group" key={group.title}><span className="admin-nav-group-title">{group.title}</span>{sidebarItems.filter((item) => group.slugs.includes(item.slug)).map(({ slug, label, icon: Icon }) => <a key={slug} className={`admin-side-link${section.slug === slug ? ' admin-side-link--active' : ''}`} href={`/ar/admin/${slug}`}><Icon size={15} /><span>{label}</span></a>)}</div>)}</nav><div className="admin-sidebar-bottom"><div className="admin-secure-note"><Sparkles size={17} /><span>مساحة إدارة خاصة<br /><small>تحرير عربي واضح وآمن</small></span></div><button className="admin-side-logout" onClick={signOut}><LogOut size={15} />تسجيل الخروج</button></div></aside>
     <div className="admin-main"><header className="admin-topbar"><div><span className="admin-breadcrumb"><a href="/ar/admin">لوحة التحكم</a><ArrowRight size={13} /> إدارة المحتوى</span><h1>{section.title}</h1></div><a href="/ar" target="_blank" rel="noreferrer" className="admin-preview"><ExternalLink size={15} /> معاينة الموقع</a></header><div className="admin-content section-content">
       <section className="section-intro"><div><span className="admin-kicker"><Sparkles size={14} /> مساحة تحرير الموقع</span><h2>{section.title}</h2><p>{section.description}</p></div><div className="section-intro-count"><strong>{section.global ? 'إعدادات' : docs.length}</strong><span>{section.global ? 'ملف الموقع' : 'عنصر محفوظ'}</span></div></section>
       {notice && <div className="section-alert section-alert--success"><Check size={16} />{notice}<button onClick={() => setNotice('')} aria-label="إغلاق"><X size={15} /></button></div>}
