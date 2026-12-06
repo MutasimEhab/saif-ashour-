@@ -3,6 +3,8 @@ import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import sharp from 'sharp'
 import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
+import { ar } from '@payloadcms/translations/languages/ar'
+import { en } from '@payloadcms/translations/languages/en'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
@@ -81,6 +83,10 @@ export default buildConfig({
       { code: 'en', label: 'English' },
     ],
     fallback: true,
+  },
+  i18n: {
+    fallbackLanguage: 'ar',
+    supportedLanguages: { ar, en },
   },
   plugins: [
     ...plugins,

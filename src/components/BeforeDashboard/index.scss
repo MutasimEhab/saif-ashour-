@@ -1,24 +1,137 @@
 @import '@payloadcms/ui/scss';
 
-.dashboard .before-dashboard {
-  margin-bottom: base(1.5);
+.dashboard .saif-admin {
+  --saif-gold: #c5a46d;
+  --saif-ink: #182321;
+  --saif-muted: #6e7975;
+  margin: 0 0 base(2.5);
+  color: var(--saif-ink);
 
-  &__banner {
-    & h4 {
-      margin: 0;
-    }
+  &__hero {
+    position: relative;
+    display: flex;
+    min-height: 210px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    overflow: hidden;
+    padding: clamp(24px, 4vw, 44px);
+    border: 1px solid rgba(197, 164, 109, 0.36);
+    border-radius: 18px;
+    background: radial-gradient(ellipse at 95% 0%, rgba(197, 164, 109, 0.16), transparent 45%), linear-gradient(120deg, #172321, #202c28);
+    color: #f8f6f0;
   }
 
-  &__instructions {
-    list-style: decimal;
-    margin-bottom: base(0.5);
+  &__hero-copy { position: relative; z-index: 1; max-width: 680px; }
 
-    & li {
-      width: 100%;
-    }
+  &__eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--saif-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
   }
 
-  & a:hover {
-    opacity: 0.85;
+  &__hero h1 {
+    margin: 0 0 12px;
+    color: inherit;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+  }
+
+  &__hero p { max-width: 590px; margin: 0; color: rgba(248, 246, 240, 0.78); font-size: 15px; line-height: 1.9; }
+
+  &__site-link {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    padding: 12px 18px;
+    border: 1px solid rgba(197, 164, 109, 0.6);
+    border-radius: 999px;
+    background: rgba(12, 22, 19, 0.3);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background 160ms ease, transform 160ms ease;
+
+    &:hover { transform: translateY(-2px); background: rgba(197, 164, 109, 0.18); }
+  }
+
+  &__ornament {
+    position: absolute;
+    inset-inline-end: 20%;
+    top: -74px;
+    color: rgba(197, 164, 109, 0.08);
+    font-family: serif;
+    font-size: 310px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  &__section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 30px 0 16px;
+
+    h2 { margin: 0; font-size: 22px; }
+    p { margin: 0 0 3px; color: var(--saif-muted); font-size: 13px; }
+  }
+
+  &__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+  &__card {
+    position: relative;
+    display: flex;
+    min-height: 132px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 19px;
+    border: 1px solid var(--theme-elevation-150);
+    border-radius: 13px;
+    background: var(--theme-elevation-50);
+    color: var(--saif-ink);
+    text-decoration: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+
+    &:hover { transform: translateY(-2px); border-color: var(--saif-gold); box-shadow: 0 8px 22px rgba(24, 35, 33, 0.08); }
+    strong { margin-top: 13px; font-size: 15px; }
+  }
+
+  &__card-number { color: var(--saif-gold); font-size: 11px; font-weight: 750; letter-spacing: 0.1em; }
+  &__card-arrow { position: absolute; inset-inline-end: 18px; top: 15px; color: var(--theme-elevation-500); font-size: 17px; }
+  &__card-description { margin-top: 5px; color: var(--saif-muted); font-size: 12px; line-height: 1.7; }
+
+  &__note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid rgba(197, 164, 109, 0.35);
+    border-radius: 12px;
+    background: rgba(197, 164, 109, 0.08);
+
+    p { flex: 1; margin: 0; color: var(--saif-muted); font-size: 12px; line-height: 1.8; }
+    strong { color: var(--saif-ink); }
+    a { flex: 0 0 auto; color: var(--saif-ink); font-size: 12px; font-weight: 700; text-decoration-color: var(--saif-gold); text-underline-offset: 3px; }
+  }
+
+  &__note-mark { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border-radius: 50%; background: var(--saif-gold); color: white; font-family: serif; font-weight: 700; }
+
+  @media (max-width: 900px) {
+    &__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 620px) {
+    &__hero, &__section-heading { align-items: flex-start; flex-direction: column; }
+    &__hero { gap: 20px; }
+    &__grid { grid-template-columns: 1fr; }
+    &__note { align-items: flex-start; flex-wrap: wrap; }
+    &__note p { flex-basis: calc(100% - 42px); }
+    &__note a { margin-inline-start: 37px; }
   }
 }
