@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     try {
       await session.payload.login({
         collection: 'users',
-        data: { email: session.user.email, password: currentPassword },
+        data: { email: session.user.email ?? '', password: currentPassword },
       })
     } catch {
       return NextResponse.json({ error: 'كلمة المرور الحالية غير صحيحة.' }, { status: 400 })

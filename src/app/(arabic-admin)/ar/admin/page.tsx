@@ -39,7 +39,7 @@ export default async function ArabicAdminPage() {
       user = {
         id: account.id,
         name: account.name,
-        email: account.email,
+        email: account.email ?? '',
         username: account.username,
         avatar: avatar ? { url: avatar.url, alt: avatar.alt } : null,
       }
