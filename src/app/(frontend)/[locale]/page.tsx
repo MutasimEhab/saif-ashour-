@@ -28,7 +28,6 @@ export default async function HomePage({ params }: Props) {
     findPublished<Record<string, any>>('library-items', locale, 3),
   ])
   const Arrow = locale === 'ar' ? ArrowUpLeft : ArrowUpRight
-  const intro = profile.introduction || t.intro
 
   return (
     <>
@@ -37,8 +36,8 @@ export default async function HomePage({ params }: Props) {
           <div className="hero-copy" data-reveal>
             <p className="eyebrow hero-eyebrow"><span />{t.eyebrow}</p>
             <h1>{locale === 'ar' ? <>معرفةٌ عملية،<br /><span>وأثرٌ يمتد.</span></> : <>Practical knowledge.<br /><span>Lasting impact.</span></>}</h1>
-            <p className="hero-role">{profile.professionalTitle || t.role}</p>
-            <p className="hero-description">{intro}</p>
+            {profile.professionalTitle && <p className="hero-role">{profile.professionalTitle}</p>}
+            {profile.introduction && <p className="hero-description">{profile.introduction}</p>}
             <div className="hero-actions">
               <Link className="button button-primary" href={`/${locale}/cv`}>{t.viewCv}<Arrow size={17} /></Link>
               <Link className="button button-secondary" href={`/${locale}/contact`}>{t.contactMe}</Link>
@@ -52,17 +51,17 @@ export default async function HomePage({ params }: Props) {
               <span className="portrait-corner portrait-corner-a" />
               <span className="portrait-corner portrait-corner-b" />
             </div>
-            <div className="qualification-card">
+            {profile.qualification && <div className="qualification-card">
               <span className="qualification-icon"><GraduationCap size={20} /></span>
               <div><span className="small-label">{t.qualificationLabel}</span><strong>{profile.qualification || t.qualification}</strong></div>
               <BadgeCheck className="qualification-check" size={19} aria-hidden="true" />
-            </div>
+            </div>}
           </aside>
         </div>
         <div className="hero-bottom-line" />
       </section>
 
-      <HomeSections locale={locale} />
+      <HomeSections locale={locale} profile={profile} />
 
       <section className="section resource-preview-section" data-reveal>
         <div className="container">

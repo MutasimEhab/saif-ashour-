@@ -33,7 +33,7 @@ function safeUrl(value?: string | null) {
   }
 }
 
-export function SocialDock({ locale, socialLinks, whatsapp, demoOnly = false }: { locale: Locale; socialLinks?: Social[] | null; whatsapp?: string | null; demoOnly?: boolean }) {
+export function SocialDock({ locale, socialLinks, whatsapp }: { locale: Locale; socialLinks?: Social[] | null; whatsapp?: string | null }) {
   const configured = new Map<string, { label: string; url: string; icon: LucideIcon }>()
   socialLinks?.filter((item) => item.enabled !== false).forEach((item) => {
     const network = networkFor(item)
@@ -49,15 +49,9 @@ export function SocialDock({ locale, socialLinks, whatsapp, demoOnly = false }: 
 
   return (
     <aside className="social-dock" aria-label={locale === 'ar' ? 'روابط التواصل الاجتماعي' : 'Social media links'}>
-      {visibleLinks.map(({ label, url, icon: Icon }) => (
-        demoOnly
-          ? <span className={`social-dock-link social-${label.toLowerCase()} social-dock-preview`} key={label} aria-label={label} title={`${label} — ${locale === 'ar' ? 'معاينة فقط' : 'preview only'}`}>
-              <Icon size={19} strokeWidth={1.9} />
-            </span>
-          : <a className={`social-dock-link social-${label.toLowerCase()}`} key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
-              <Icon size={19} strokeWidth={1.9} />
-            </a>
-      ))}
+      {visibleLinks.map(({ label, url, icon: Icon }) => <a className={`social-dock-link social-${label.toLowerCase()}`} key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+        <Icon size={19} strokeWidth={1.9} />
+      </a>)}
       <span className="social-dock-divider" aria-hidden="true" />
       <button className="social-dock-link social-top" type="button" aria-label={locale === 'ar' ? 'العودة إلى أعلى الصفحة' : 'Back to top'} title={locale === 'ar' ? 'أعلى الصفحة' : 'Back to top'} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
         <ArrowUp size={18} />

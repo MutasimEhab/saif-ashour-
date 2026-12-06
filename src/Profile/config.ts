@@ -24,8 +24,8 @@ export const Profile: GlobalConfig = {
       defaultValue: false,
       admin: { description: 'Only enable after the owner confirms and provides a verified doctoral qualification.' },
     },
-    { name: 'teachingStartYear', type: 'number', min: 1900, max: 2200, defaultValue: 2012 },
-    { name: 'universityCoursesTaught', type: 'number', min: 0, defaultValue: 14, admin: { description: 'Questionnaire-derived figure; verify before publication.' } },
+    { name: 'teachingStartYear', type: 'number', min: 1900, max: 2200 },
+    { name: 'universityCoursesTaught', type: 'number', min: 0, admin: { description: 'Enter only a verified figure.' } },
     { name: 'email', type: 'email' },
     { name: 'whatsapp', type: 'text', admin: { description: 'International format, digits only.' } },
     {

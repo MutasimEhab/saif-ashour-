@@ -46,7 +46,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <SiteHeader locale={locale} />
         <main id="main-content">{children}</main>
         <SiteFooter locale={locale} />
-        <SocialDock locale={locale} socialLinks={profile.socialLinks} whatsapp={profile.whatsapp} demoOnly={profile.demoOnly} />
+        <SocialDock locale={locale} socialLinks={profile.socialLinks} whatsapp={profile.whatsapp} />
       </body>
     </html>
   )

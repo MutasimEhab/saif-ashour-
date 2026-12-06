@@ -32,9 +32,13 @@ export function EmptyState({ locale, title, children }: { locale: Locale; title?
   )
 }
 
-export function HomeSections({ locale }: { locale: Locale }) {
+export function HomeSections({ locale, profile }: { locale: Locale; profile: { teachingStartYear?: number | null; universityCoursesTaught?: number | null } }) {
   const t = copy[locale]
   const Arrow = locale === 'ar' ? ArrowUpLeft : ArrowUpRight
+  const metrics = [
+    ...(typeof profile.universityCoursesTaught === 'number' && profile.universityCoursesTaught > 0 ? [{ value: profile.universityCoursesTaught, label: t.coursesLabel }] : []),
+    ...(typeof profile.teachingStartYear === 'number' && profile.teachingStartYear > 0 ? [{ value: profile.teachingStartYear, label: t.teachingLabel }] : []),
+  ]
   const explore = [
     { key: 'projects', href: `/${locale}/projects`, icon: icons.projects },
     { key: 'library', href: `/${locale}/library`, icon: icons.library },
@@ -59,7 +63,7 @@ export function HomeSections({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="section metric-section" data-reveal>
+      {metrics.length > 0 && <section className="section metric-section" data-reveal>
         <div className="container metric-layout">
           <div>
             <p className="eyebrow">{locale === 'ar' ? 'خبرة موثقة' : 'Documented experience'}</p>
@@ -67,11 +71,10 @@ export function HomeSections({ locale }: { locale: Locale }) {
             <p className="section-description">{t.numbersIntro}</p>
           </div>
           <div className="metric-grid">
-            <div className="metric-item"><AnimatedNumber value={14} locale={locale} /><span className="metric-label">{t.coursesLabel}</span></div>
-            <div className="metric-item"><AnimatedNumber value={2012} locale={locale} /><span className="metric-label">{t.teachingLabel}</span></div>
+            {metrics.map((metric) => <div className="metric-item" key={metric.label}><AnimatedNumber value={metric.value} locale={locale} /><span className="metric-label">{metric.label}</span></div>)}
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="section explore-section" data-reveal>
         <div className="container">
@@ -137,7 +140,7 @@ function ContentCard({ item, kind, locale }: { item: Record<string, any>; kind: 
             <strong className="book-cover-title">{item.title || t.nav.library}</strong>
             {item.author && <span className="book-cover-author">{item.author}</span>}
           </div>
-          <span className="book-open-hint">{item.demoOnly ? (locale === 'ar' ? 'بيانات معاينة' : 'Preview data') : href ? (locale === 'ar' ? 'افتح المورد' : 'Open resource') : (locale === 'ar' ? 'قريبًا' : 'Coming soon')} {href && <ExternalLink size={14} />}</span>
+          <span className="book-open-hint">{href ? (locale === 'ar' ? 'افتح المورد' : 'Open resource') : (locale === 'ar' ? 'قريبًا' : 'Coming soon')} {href && <ExternalLink size={14} />}</span>
         </div>
         <div className="content-card-body book-card-body">
           <span className="content-card-type">{typeLabel}</span>
