@@ -15,6 +15,11 @@ export const redirects: NextConfig['redirects'] = async () => {
   }
 
   return [
+    {
+      source: '/admin/:path*',
+      destination: '/ar/admin',
+      permanent: false,
+    },
     internetExplorerRedirect,
     {
       source: '/',
