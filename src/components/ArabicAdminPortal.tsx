@@ -135,19 +135,29 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
   if (!user) {
     return (
       <main className="arabic-admin arabic-admin--login">
-        <section className="admin-login-card">
-          <a className="admin-brand" href="/ar" aria-label="العودة إلى الموقع"><span className="admin-brand-mark">س</span><span>سيف عاشور <small>لوحة إدارة الموقع</small></span></a>
-          <div className="admin-login-intro"><span className="admin-kicker">مساحة الإدارة الخاصة</span><h1>مرحبًا بعودتك</h1><p>سجّل الدخول لتحديث محتوى الموقع وإدارته.</p></div>
-          <form className="admin-login-form" onSubmit={signIn}>
-            <label htmlFor="admin-identifier">اسم المستخدم أو البريد الإلكتروني</label>
-            <input id="admin-identifier" type="text" autoComplete="username" required value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="اسم المستخدم أو name@example.com" dir="auto" />
-            <label htmlFor="admin-password">كلمة المرور</label>
-            <input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
-            {error && <p className="admin-error" role="alert">{error}</p>}
-            <button className="admin-primary-button" type="submit" disabled={busy}>{busy ? 'جارٍ تسجيل الدخول…' : 'تسجيل الدخول'}</button>
-          </form>
-          <a className="admin-login-back" href="/ar">العودة إلى الموقع الرئيسي</a>
-        </section>
+        <div className="admin-login-shell">
+          <aside className="admin-login-showcase">
+            <span className="admin-ai-orbit" aria-hidden="true"><Sparkles size={30} /></span>
+            <span className="admin-login-chip"><Sparkles size={14} /> مساحة إدارة ذكية</span>
+            <h1>كل تفاصيل موقعك<br />في مكان واحد</h1>
+            <p>حدّث صفحاتك ومشاريعك ومكتبتك بسهولة، وشاهد أثر التغييرات على موقعك.</p>
+            <div className="admin-login-features"><span><FileText size={16} /> إدارة المحتوى</span><span><Activity size={16} /> متابعة التحديثات</span><span><ShieldCheck size={16} /> دخول آمن وخاص</span></div>
+            <div className="admin-ai-caption"><span className="admin-ai-dot" /> تجربة واضحة تساعدك على البدء خطوة بخطوة</div>
+          </aside>
+          <section className="admin-login-card">
+            <a className="admin-brand" href="/ar" aria-label="العودة إلى الموقع"><span className="admin-brand-mark">س</span><span>سيف عاشور <small>لوحة إدارة الموقع</small></span></a>
+            <div className="admin-login-intro"><span className="admin-kicker">مرحبًا بك مجددًا</span><h2>سجّل الدخول</h2><p>أدخل بياناتك للوصول إلى مساحة إدارة الموقع.</p></div>
+            <form className="admin-login-form" onSubmit={signIn}>
+              <label htmlFor="admin-identifier">اسم المستخدم أو البريد الإلكتروني</label>
+              <input id="admin-identifier" type="text" autoComplete="username" required value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="اسم المستخدم أو name@example.com" dir="auto" />
+              <label htmlFor="admin-password">كلمة المرور</label>
+              <input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
+              {error && <p className="admin-error" role="alert">{error}</p>}
+              <button className="admin-primary-button" type="submit" disabled={busy}>{busy ? 'جارٍ تسجيل الدخول…' : 'تسجيل الدخول'}</button>
+            </form>
+            <a className="admin-login-back" href="/ar">العودة إلى الموقع الرئيسي</a>
+          </section>
+        </div>
       </main>
     )
   }
@@ -174,7 +184,7 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
         </header>
         <div className="admin-content">
           <section className="admin-welcome">
-            <div><span className="admin-kicker"><Sparkles size={14} /> مركز إدارة الموقع</span><h2>أهلًا {user.name || 'بك'} 👋</h2><p>من هنا تقدر تدير محتوى منصتك وتتابع تفاعل الزوار بكل سهولة.</p></div>
+            <div><span className="admin-kicker"><Sparkles size={14} /> مركز إدارة الموقع الذكي</span><h2>مرحبًا بعودتك، {user.name || 'أهلًا بك'} 👋</h2><p>ابدأ من الملف الشخصي، ثم أضف محتواك وعاين كيف سيظهر للزوار.</p></div>
             <div className="admin-welcome-actions"><a href="/admin/collections/projects/create"><span>＋</span> إضافة محتوى جديد</a><div className="admin-welcome-seal" aria-hidden="true">س</div></div>
           </section>
           <section className="admin-stats" aria-label="إحصائيات الموقع">
@@ -192,12 +202,12 @@ export default function ArabicAdminPortal({ user, sections }: { user: User; sect
                 {visibleSections.length === 0 && <p className="admin-empty-search">ما لقينا قسم بهذا الاسم.</p>}
               </div>
             </section>
-            <aside className="admin-panel admin-guide-panel"><span className="admin-guide-icon"><Sparkles size={18} /></span><h2>خطوات سريعة</h2><p>خلي معلومات الموقع محدثة حتى تظهر للزوار بشكل صحيح.</p><ol><li><span>١</span> حدّث الملف الشخصي وبيانات التواصل.</li><li><span>٢</span> أضف المشاريع والإنجازات والموارد.</li><li><span>٣</span> راجع الرسائل الواردة وتابعها.</li></ol><a href="/admin/globals/profile" className="admin-guide-link">تحديث الملف الشخصي <ArrowLeft size={15} /></a></aside>
+            <aside className="admin-panel admin-guide-panel"><span className="admin-guide-icon"><Sparkles size={18} /></span><span className="admin-kicker">مساعدك في البداية</span><h2>خطواتك القادمة</h2><p>رتّب محتوى الموقع بهذه الخطوات البسيطة:</p><ol><li><span>١</span> حدّث الملف الشخصي وبيانات التواصل.</li><li><span>٢</span> أضف المشاريع والإنجازات والموارد.</li><li><span>٣</span> راجع الرسائل الواردة وتابعها.</li></ol><a href="/admin/globals/profile" className="admin-guide-link">ابدأ بتحديث الملف الشخصي <ArrowLeft size={15} /></a></aside>
           </div>
-          <footer className="admin-footer"><span>منصة سيف عاشور الأكاديمية والمهنية</span><span>متصل بقاعدة بيانات الموقع</span></footer>
+          <footer className="admin-footer"><span>منصة سيف عاشور الأكاديمية والمهنية</span><span>محتواك محفوظ في قاعدة بيانات الموقع</span></footer>
         </div>
       </div>
-      {accountDialog && <div className="admin-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setAccountDialog(null) }}><section className="admin-account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-dialog-title"><button className="admin-dialog-close" aria-label="إغلاق" onClick={() => setAccountDialog(null)}><X size={18} /></button>{accountDialog === 'profile' ? <><span className="admin-dialog-icon"><UserRound size={19} /></span><span className="admin-kicker">إعدادات الحساب</span><h2 id="account-dialog-title">الملف الشخصي</h2><p className="admin-dialog-description">عدّل اسمك وصورة الحساب واسم المستخدم.</p><form className="admin-account-form" onSubmit={saveProfile}><label className="admin-avatar-upload">{avatarUrl ? <img src={avatarUrl} alt="صورة الحساب" /> : <span className="admin-avatar-placeholder"><Camera size={21} /></span>}<span><strong>تغيير الصورة</strong><small>JPG أو PNG أو WebP، حتى 5 ميغابايت</small></span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => uploadAvatar(event.target.files?.[0])} /></label><label>الاسم الظاهر<input required minLength={2} maxLength={80} value={accountName} onChange={(event) => setAccountName(event.target.value)} /></label><label>اسم المستخدم<input required minLength={3} maxLength={30} pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,29}" dir="ltr" value={accountUsername} onChange={(event) => setAccountUsername(event.target.value)} /><small className="admin-field-hint">أحرف إنجليزية وأرقام، ويمكن استخدام النقطة والشرطة.</small></label><label>البريد الإلكتروني<input value={user.email} readOnly dir="ltr" /></label>{accountMessage && <p className="admin-form-message" role="status">{accountMessage}</p>}<button className="admin-primary-button" disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'حفظ التغييرات'}</button></form></> : <><span className="admin-dialog-icon"><KeyRound size={19} /></span><span className="admin-kicker">الحماية</span><h2 id="account-dialog-title">تغيير كلمة المرور</h2><p className="admin-dialog-description">اختر كلمة مرور جديدة لا تقل عن 8 أحرف.</p><form className="admin-account-form" onSubmit={changePassword}><label>كلمة المرور الحالية<input type="password" autoComplete="current-password" required value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} /></label><label>كلمة المرور الجديدة<input type="password" autoComplete="new-password" minLength={8} required value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /></label><label>تأكيد كلمة المرور الجديدة<input type="password" autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} /></label>{accountMessage && <p className="admin-form-message" role="status">{accountMessage}</p>}<button className="admin-primary-button" disabled={busy}>{busy ? 'جارٍ التحديث…' : 'تحديث كلمة المرور'}</button></form></>}</section></div>}
+      {accountDialog && <div className="admin-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setAccountDialog(null) }}><section className="admin-account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-dialog-title"><button className="admin-dialog-close" aria-label="إغلاق" onClick={() => setAccountDialog(null)}><X size={18} /></button>{accountDialog === 'profile' ? <><span className="admin-dialog-icon"><UserRound size={19} /></span><span className="admin-kicker">إعدادات الحساب</span><h2 id="account-dialog-title">الملف الشخصي</h2><p className="admin-dialog-description">عدّل اسمك وصورة الحساب واسم المستخدم.</p><form className="admin-account-form" onSubmit={saveProfile}><label className="admin-avatar-upload">{avatarUrl ? <img src={avatarUrl} alt="صورة الحساب" /> : <span className="admin-avatar-placeholder"><Camera size={21} /></span>}<span><strong>تغيير الصورة</strong><small>JPG أو PNG أو WebP، حتى 5 ميغابايت</small></span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => uploadAvatar(event.target.files?.[0])} /></label><label>الاسم الظاهر<input required minLength={2} maxLength={80} value={accountName} onChange={(event) => setAccountName(event.target.value)} /></label><label>اسم المستخدم<input required minLength={2} maxLength={30} pattern="[A-Za-z0-9][A-Za-z0-9._-]{1,29}" dir="ltr" value={accountUsername} onChange={(event) => setAccountUsername(event.target.value)} /><small className="admin-field-hint">حرفان على الأقل. استخدم الإنجليزية أو الأرقام أو النقطة أو الشرطة.</small></label><label>البريد الإلكتروني<input value={user.email} readOnly dir="ltr" /></label>{accountMessage && <p className="admin-form-message" role="status">{accountMessage}</p>}<button className="admin-primary-button" disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'حفظ التغييرات'}</button></form></> : <><span className="admin-dialog-icon"><KeyRound size={19} /></span><span className="admin-kicker">الحماية</span><h2 id="account-dialog-title">تغيير كلمة المرور</h2><p className="admin-dialog-description">اختر كلمة مرور جديدة لا تقل عن 8 أحرف.</p><form className="admin-account-form" onSubmit={changePassword}><label>كلمة المرور الحالية<input type="password" autoComplete="current-password" required value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} /></label><label>كلمة المرور الجديدة<input type="password" autoComplete="new-password" minLength={8} required value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /></label><label>تأكيد كلمة المرور الجديدة<input type="password" autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} /></label>{accountMessage && <p className="admin-form-message" role="status">{accountMessage}</p>}<button className="admin-primary-button" disabled={busy}>{busy ? 'جارٍ التحديث…' : 'تحديث كلمة المرور'}</button></form></>}</section></div>}
     </main>
   )
 }

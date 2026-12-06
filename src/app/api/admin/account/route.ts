@@ -13,8 +13,8 @@ export async function PATCH(request: Request) {
     const username = text(body.username, 30).toLowerCase()
 
     if (name.length < 2) return NextResponse.json({ error: 'اكتب الاسم، بحد أدنى حرفين.' }, { status: 400 })
-    if (!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(username)) {
-      return NextResponse.json({ error: 'اسم المستخدم يجب أن يكون 3–30 حرفًا إنجليزيًا أو رقمًا، ويمكن استخدام النقطة والشرطة.' }, { status: 400 })
+    if (!/^[a-z0-9][a-z0-9._-]{1,29}$/.test(username)) {
+      return NextResponse.json({ error: 'اسم المستخدم يجب أن يكون حرفين على الأقل وحتى 30 حرفًا. استخدم أحرفًا إنجليزية أو أرقامًا أو نقطة أو شرطة.' }, { status: 400 })
     }
 
     const updated = await session.payload.update({

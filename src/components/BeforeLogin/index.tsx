@@ -1,9 +1,12 @@
 import React from 'react'
+import './index.scss'
 
 const BeforeLogin: React.FC = () => {
   return (
-    <div>
-      <p><b>لوحة إدارة موقع سيف شعبان عاشور</b> — سجّل الدخول لإدارة الملف الشخصي والسيرة الذاتية ومحتوى الموقع والاستفسارات.</p>
+    <div className="saif-login-welcome" dir="rtl">
+      <span>✦ مساحة الإدارة الذكية</span>
+      <p><b>أهلًا بك في لوحة إدارة موقع سيف عاشور</b></p>
+      <small>سجّل الدخول لإدارة الملف الشخصي والصفحات والمشاريع والاستفسارات من مكان واحد.</small>
     </div>
   )
 }

@@ -1,0 +1,31 @@
+.saif-login-welcome {
+  margin: 20px 0;
+  padding: 22px 24px;
+  border: 1px solid rgba(110, 175, 159, 0.3);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(119, 210, 170, 0.16), transparent 36%),
+    linear-gradient(125deg, #142d36, #1f4144);
+  color: #f5fbfa;
+  font-family: 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+  box-shadow: 0 12px 36px rgba(20, 45, 54, 0.12);
+
+  > span {
+    color: #a9decf;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 8px 0 4px;
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  small {
+    display: block;
+    color: #cfdddc;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+}
