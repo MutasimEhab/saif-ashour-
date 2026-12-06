@@ -25,7 +25,6 @@ import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
-import { adminUserAccountMigration } from './migrations/20261206_000000_admin_user_account'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -74,7 +73,6 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
       connectionTimeoutMillis: 8000,
     },
-    prodMigrations: [adminUserAccountMigration],
   }),
   collections: [Pages, Posts, Projects, Achievements, LibraryItems, Videos, CVEntries, FAQs, Inquiries, Media, Categories, Users],
   cors: [getServerSideURL()].filter(Boolean),
