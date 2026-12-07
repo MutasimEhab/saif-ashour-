@@ -123,6 +123,7 @@ export const adminSections: AdminSection[] = [
       { name: 'series', label: 'السلسلة', type: 'text', localized: true },
       { name: 'viewCount', label: 'عدد المشاهدات (اختياري)', type: 'number' },
       { name: 'sortOrder', label: 'ترتيب العرض', type: 'number' },
+      publication,
     ],
   },
   {
@@ -136,6 +137,7 @@ export const adminSections: AdminSection[] = [
       { name: 'endDate', label: 'تاريخ النهاية', type: 'date' },
       { name: 'description', label: 'التفاصيل', type: 'textarea', localized: true },
       { name: 'sortOrder', label: 'ترتيب العرض', type: 'number' },
+      publication,
     ],
   },
   {
@@ -145,6 +147,7 @@ export const adminSections: AdminSection[] = [
       { name: 'answer', label: 'الإجابة', type: 'richtext', localized: true, required: true },
       { name: 'category', label: 'التصنيف', type: 'text', localized: true },
       { name: 'sortOrder', label: 'ترتيب العرض', type: 'number' },
+      publication,
     ],
   },
   {
