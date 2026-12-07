@@ -7,19 +7,36 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { SiteMotion } from '@/components/SiteMotion'
 import { SocialDock } from '@/components/SocialDock'
 import { getPublicProfile } from '@/lib/cms'
-import { isLocale, localeDir, type Locale } from '@/lib/copy'
+import { copy, isLocale, localeDir, type Locale } from '@/lib/copy'
 import { getSiteOrigin } from '@/lib/site-url'
 import '../globals.css'
 
-export const metadata: Metadata = {
-  metadataBase: new URL(getSiteOrigin()),
-  title: {
-    default: 'Saif Shaaban Ashour | Academic & Professional Platform',
-    template: '%s | Saif Shaaban Ashour',
-  },
-  description: 'Academic and professional profile, teaching, logistics, and learning resources.',
-  openGraph: { type: 'website', siteName: 'Saif Shaaban Ashour' },
-  robots: { index: true, follow: true },
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params
+  const locale: Locale = isLocale(rawLocale) ? rawLocale : 'ar'
+  const english = locale === 'en'
+  const description = english
+    ? 'Saif Shaaban Ashour is a university lecturer, trainer, and specialist in international transport, logistics, and supply chain management.'
+    : 'سيف شعبان عاشور محاضر جامعي ومدرب ومتخصص في النقل الدولي والخدمات اللوجستية وإدارة سلاسل الإمداد.'
+  const verification = process.env.GOOGLE_SITE_VERIFICATION
+
+  return {
+    metadataBase: new URL(getSiteOrigin()),
+    title: {
+      default: english ? 'Saif Shaaban Ashour | University Lecturer & Logistics Specialist' : 'سيف شعبان عاشور | محاضر جامعي ومتخصص في اللوجستيات',
+      template: english ? '%s | Saif Shaaban Ashour' : '%s | سيف شعبان عاشور',
+    },
+    description,
+    openGraph: {
+      type: 'website',
+      siteName: 'Saif Shaaban Ashour',
+      title: english ? 'Saif Shaaban Ashour | Academic & Professional Profile' : 'سيف شعبان عاشور | الملف الأكاديمي والمهني',
+      description,
+    },
+    twitter: { card: 'summary_large_image', title: english ? 'Saif Shaaban Ashour' : 'سيف شعبان عاشور', description },
+    robots: { index: true, follow: true },
+    ...(verification ? { verification: { google: verification } } : {}),
+  }
 }
 
 // Serve public pages from the Vercel cache, then refresh them in the background.

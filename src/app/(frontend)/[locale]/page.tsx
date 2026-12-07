@@ -4,16 +4,24 @@ import { ArrowDown, ArrowUpLeft, ArrowUpRight, BadgeCheck, BookOpen, GraduationC
 import { HomeSections, ListingCards, SectionHeading } from '@/components/ContentSections'
 import { findPublished, getPublicProfile } from '@/lib/cms'
 import { copy, isLocale, type Locale } from '@/lib/copy'
+import { getSiteOrigin } from '@/lib/site-url'
 
 type Props = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props) {
   const { locale: raw } = await params
   const locale: Locale = isLocale(raw) ? raw : 'ar'
+  const english = locale === 'en'
+  const title = english ? 'Saif Shaaban Ashour | University Lecturer & Logistics Specialist' : 'سيف شعبان عاشور | محاضر جامعي ومتخصص في اللوجستيات'
+  const description = english
+    ? 'University lecturer, trainer, and specialist in international transport, logistics, and supply chain management. Explore Saif Ashour’s professional profile and CV.'
+    : 'محاضر جامعي ومدرب ومتخصص في النقل الدولي والخدمات اللوجستية وسلاسل الإمداد. تعرّف على الملف المهني والسيرة الذاتية لسيف عاشور.'
   return {
-    title: locale === 'ar' ? 'الرئيسية' : 'Home',
-    description: copy[locale].intro,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/${locale}`, languages: { ar: '/ar', en: '/en', 'x-default': '/ar' } },
+    openGraph: { type: 'website', title, description, url: `/${locale}`, images: [`/${locale}/opengraph-image`] },
+    twitter: { card: 'summary_large_image', title, description, images: [`/${locale}/opengraph-image`] },
   }
 }
 
@@ -24,6 +32,19 @@ export default async function HomePage({ params }: Props) {
   const t = copy[locale]
   const profile = await getPublicProfile(locale)
   const portrait = profile.portrait && typeof profile.portrait === 'object' ? profile.portrait : null
+  const sameAs = Array.isArray(profile.socialLinks) ? profile.socialLinks.filter((item) => item.enabled !== false && item.url).map((item) => item.url) : []
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: locale === 'ar' ? 'سيف شعبان عاشور' : 'Saif Shaaban Ashour',
+    alternateName: locale === 'ar' ? 'Saif Shaaban Ashour' : 'سيف شعبان عاشور',
+    url: `${getSiteOrigin()}/${locale}`,
+    jobTitle: profile.professionalTitle || copy[locale].role,
+    description: profile.introduction || copy[locale].intro,
+    knowsAbout: ['International transport', 'Logistics', 'Supply chain management', 'Academic teaching'],
+    ...(portrait?.url ? { image: portrait.url } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+  }
   const [projects, library] = await Promise.all([
     findPublished<Record<string, any>>('projects', locale, 3),
     findPublished<Record<string, any>>('library-items', locale, 3),
@@ -32,11 +53,12 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }} />
       <section className="hero-section" data-reveal>
         <div className="container hero-grid">
           <div className="hero-copy" data-reveal>
             <p className="eyebrow hero-eyebrow"><span />{t.eyebrow}</p>
-            <h1>{locale === 'ar' ? <>معرفةٌ عملية،<br /><span>وأثرٌ يمتد.</span></> : <>Practical knowledge.<br /><span>Lasting impact.</span></>}</h1>
+            <h1>{locale === 'ar' ? <>سيف شعبان عاشور،<br /><span>معرفةٌ عملية وأثرٌ يمتد.</span></> : <>Saif Shaaban Ashour.<br /><span>Practical knowledge. Lasting impact.</span></>}</h1>
             {profile.professionalTitle && <p className="hero-role">{profile.professionalTitle}</p>}
             {profile.introduction && <p className="hero-description">{profile.introduction}</p>}
             <div className="hero-actions">
