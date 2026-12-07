@@ -16,24 +16,24 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale: Locale = isLocale(rawLocale) ? rawLocale : 'ar'
   const english = locale === 'en'
   const description = english
-    ? 'Saif Shaaban Ashour is a university lecturer, trainer, and specialist in international transport, logistics, and supply chain management.'
-    : 'سيف شعبان عاشور محاضر جامعي ومدرب ومتخصص في النقل الدولي والخدمات اللوجستية وإدارة سلاسل الإمداد.'
+    ? 'Saif Shaaban Mahmoud Ashour is a university lecturer, trainer, and specialist in international transport, logistics, and supply chain management.'
+    : 'سيف شعبان محمود عاشور محاضر جامعي ومدرب ومتخصص في النقل الدولي والخدمات اللوجستية وإدارة سلاسل الإمداد.'
   const verification = process.env.GOOGLE_SITE_VERIFICATION
 
   return {
     metadataBase: new URL(getSiteOrigin()),
     title: {
-      default: english ? 'Saif Shaaban Ashour | University Lecturer & Logistics Specialist' : 'سيف شعبان عاشور | محاضر جامعي ومتخصص في اللوجستيات',
-      template: english ? '%s | Saif Shaaban Ashour' : '%s | سيف شعبان عاشور',
+      default: english ? 'Saif Shaaban Mahmoud Ashour | University Lecturer & Logistics Specialist' : 'سيف شعبان محمود عاشور | محاضر جامعي ومتخصص في اللوجستيات',
+      template: english ? '%s | Saif Shaaban Mahmoud Ashour' : '%s | سيف شعبان محمود عاشور',
     },
     description,
     openGraph: {
       type: 'website',
-      siteName: 'Saif Shaaban Ashour',
-      title: english ? 'Saif Shaaban Ashour | Academic & Professional Profile' : 'سيف شعبان عاشور | الملف الأكاديمي والمهني',
+      siteName: 'Saif Shaaban Mahmoud Ashour',
+      title: english ? 'Saif Shaaban Mahmoud Ashour | Academic & Professional Profile' : 'سيف شعبان محمود عاشور | الملف الأكاديمي والمهني',
       description,
     },
-    twitter: { card: 'summary_large_image', title: english ? 'Saif Shaaban Ashour' : 'سيف شعبان عاشور', description },
+    twitter: { card: 'summary_large_image', title: english ? 'Saif Shaaban Mahmoud Ashour' : 'سيف شعبان محمود عاشور', description },
     robots: { index: true, follow: true },
     ...(verification ? { verification: { google: verification } } : {}),
   }

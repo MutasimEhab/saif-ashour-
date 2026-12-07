@@ -2,14 +2,14 @@ import { ImageResponse } from 'next/og'
 
 import { isLocale } from '@/lib/copy'
 
-export const alt = 'Saif Shaaban Ashour — Academic and Professional Platform'
+export const alt = 'Saif Shaaban Mahmoud Ashour — Academic and Professional Platform'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
 export default async function OpenGraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params
   const isArabic = isLocale(raw) ? raw === 'ar' : true
-  const name = isArabic ? 'سيف شعبان عاشور' : 'Saif Shaaban Ashour'
+  const name = isArabic ? 'سيف شعبان محمود عاشور' : 'Saif Shaaban Mahmoud Ashour'
   const title = isArabic
     ? 'محاضر جامعي ومدرب في النقل والخدمات اللوجستية وسلاسل الإمداد'
     : 'University Lecturer and Trainer in Transport, Logistics & Supply Chains'

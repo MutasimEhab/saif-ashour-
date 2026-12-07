@@ -12,10 +12,10 @@ export async function generateMetadata({ params }: Props) {
   const { locale: raw } = await params
   const locale: Locale = isLocale(raw) ? raw : 'ar'
   const english = locale === 'en'
-  const title = english ? 'Saif Shaaban Ashour | University Lecturer & Logistics Specialist' : 'سيف شعبان عاشور | محاضر جامعي ومتخصص في اللوجستيات'
+  const title = english ? 'Saif Shaaban Mahmoud Ashour | University Lecturer & Logistics Specialist' : 'سيف شعبان محمود عاشور | محاضر جامعي ومتخصص في اللوجستيات'
   const description = english
-    ? 'University lecturer, trainer, and specialist in international transport, logistics, and supply chain management. Explore Saif Ashour’s professional profile and CV.'
-    : 'محاضر جامعي ومدرب ومتخصص في النقل الدولي والخدمات اللوجستية وسلاسل الإمداد. تعرّف على الملف المهني والسيرة الذاتية لسيف عاشور.'
+    ? 'Saif Shaaban Mahmoud Ashour is a university lecturer, trainer, and specialist in international transport, logistics, and supply chain management.'
+    : 'سيف شعبان محمود عاشور محاضر جامعي ومدرب ومتخصص في النقل الدولي والخدمات اللوجستية وسلاسل الإمداد.'
   return {
     title: { absolute: title },
     description,
@@ -36,8 +36,8 @@ export default async function HomePage({ params }: Props) {
   const personJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: locale === 'ar' ? 'سيف شعبان عاشور' : 'Saif Shaaban Ashour',
-    alternateName: locale === 'ar' ? 'Saif Shaaban Ashour' : 'سيف شعبان عاشور',
+    name: locale === 'ar' ? 'سيف شعبان محمود عاشور' : 'Saif Shaaban Mahmoud Ashour',
+    alternateName: locale === 'ar' ? ['Saif Shaaban Mahmoud Ashour', 'سيف شعبان عاشور', 'Saif Shaaban Ashour'] : ['سيف شعبان محمود عاشور', 'سيف شعبان عاشور', 'Saif Shaaban Ashour'],
     url: `${getSiteOrigin()}/${locale}`,
     jobTitle: profile.professionalTitle || copy[locale].role,
     description: profile.introduction || copy[locale].intro,
@@ -58,7 +58,7 @@ export default async function HomePage({ params }: Props) {
         <div className="container hero-grid">
           <div className="hero-copy" data-reveal>
             <p className="eyebrow hero-eyebrow"><span />{t.eyebrow}</p>
-            <h1>{locale === 'ar' ? <>سيف شعبان عاشور،<br /><span>معرفةٌ عملية وأثرٌ يمتد.</span></> : <>Saif Shaaban Ashour.<br /><span>Practical knowledge. Lasting impact.</span></>}</h1>
+            <h1>{locale === 'ar' ? <>سيف شعبان محمود عاشور،<br /><span>معرفةٌ عملية وأثرٌ يمتد.</span></> : <>Saif Shaaban Mahmoud Ashour.<br /><span>Practical knowledge. Lasting impact.</span></>}</h1>
             {profile.professionalTitle && <p className="hero-role">{profile.professionalTitle}</p>}
             {profile.introduction && <p className="hero-description">{profile.introduction}</p>}
             <div className="hero-actions">

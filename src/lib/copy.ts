@@ -3,7 +3,7 @@ export type Locale = 'ar' | 'en'
 export const copy = {
   ar: {
     languageName: 'العربية',
-    name: 'سيف شعبان عاشور',
+    name: 'سيف شعبان محمود عاشور',
     role: 'محاضر جامعي ومدرب ومتخصص في النقل الدولي والخدمات اللوجستية وإدارة سلاسل الإمداد',
     intro: 'أشارك خبرتي الأكاديمية والمهنية في التعليم والتدريب والاستشارات، وأقدّم موارد تساعد على فهم مجالات النقل والخدمات اللوجستية.',
     nav: {
@@ -65,7 +65,7 @@ export const copy = {
   },
   en: {
     languageName: 'English',
-    name: 'Saif Shaaban Ashour',
+    name: 'Saif Shaaban Mahmoud Ashour',
     role: 'University Lecturer, Trainer, and Specialist in International Transport, Logistics and Supply Chain Management',
     intro: 'I share my academic and professional experience through teaching, training, consulting, and practical resources in transport and logistics.',
     nav: {
