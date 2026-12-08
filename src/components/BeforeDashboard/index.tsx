@@ -20,7 +20,7 @@ const BeforeDashboard: React.FC = () => (
     <div className="saif-admin__hero">
       <div className="saif-admin__hero-copy">
         <span className="saif-admin__eyebrow">لوحة إدارة الموقع</span>
-        <h1 id="saif-admin-title">أهلًا بك في منصة سيف عاشور</h1>
+        <h1 id="saif-admin-title">أهلًا بك في منصة سيف شعبان محمود عاشور</h1>
         <p>من هنا تستطيع تحديث محتوى الموقع بنفسك. اختر القسم، عدّل البيانات، ثم احفظها لتظهر للزوار.</p>
       </div>
       <a className="saif-admin__site-link" href="/ar" target="_blank" rel="noreferrer">

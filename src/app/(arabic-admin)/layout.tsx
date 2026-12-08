@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import './admin.css'
 
 export const metadata = {
-  title: 'لوحة إدارة موقع سيف عاشور',
+  title: 'لوحة إدارة موقع سيف شعبان محمود عاشور',
   robots: { index: false, follow: false },
 }
 
