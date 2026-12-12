@@ -44,6 +44,8 @@ function viewDocument(doc: Data, section: NonNullable<ReturnType<typeof getAdmin
     else result[field.name] = value ?? ''
   }
   if (section.slug === 'pages') {
+    result.seoTitle = doc.meta?.title || ''
+    result.seoDescription = doc.meta?.description || ''
     const localizedLayout = doc.layout || {}
     for (const locale of ['ar', 'en'] as const) {
       const layout = Array.isArray(localizedLayout) ? localizedLayout : localizedLayout[locale] || []
@@ -77,6 +79,10 @@ function inputForLocale(body: Data, section: NonNullable<ReturnType<typeof getAd
     const contentValue = body.contentText || {}
     const contentText = typeof contentValue === 'object' ? contentValue[locale] || '' : contentValue
     data.hero = { type: 'lowImpact' }
+    data.meta = {
+      title: (body.seoTitle && typeof body.seoTitle === 'object' ? body.seoTitle[locale] : body.seoTitle) || '',
+      description: (body.seoDescription && typeof body.seoDescription === 'object' ? body.seoDescription[locale] : body.seoDescription) || '',
+    }
     data.layout = [{ blockType: 'content', columns: [{ size: 'full', richText: richText(contentText), enableLink: false }] }]
   }
   if (body._status) data._status = body._status

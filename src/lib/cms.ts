@@ -21,6 +21,36 @@ export async function findPublished<T = Record<string, unknown>>(
   }
 }
 
+export async function findPublishedPage(slug: string, locale: Locale) {
+  if (!isCMSConfigured() || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null
+  try {
+    const pages = await findPublishedPageCached(slug, locale)
+    return pages[0] || null
+  } catch (error) {
+    console.error('Could not load published page.', error)
+    return null
+  }
+}
+
+const findPublishedPageCached = unstable_cache(
+  async (slug: string, locale: Locale): Promise<Record<string, any>[]> => {
+    const payload = await getPayload({ config: configPromise })
+    const result = await payload.find({
+      collection: 'pages',
+      locale,
+      fallbackLocale: 'ar',
+      draft: false,
+      limit: 1,
+      pagination: false,
+      where: { slug: { equals: slug } },
+      overrideAccess: false,
+    })
+    return result.docs as Record<string, any>[]
+  },
+  ['public-cms-page'],
+  { revalidate: 60, tags: ['public-content'] },
+)
+
 const findPublishedCached = unstable_cache(
   async (collection: string, locale: Locale, limit: number): Promise<Record<string, any>[]> => {
     const payload = await getPayload({ config: configPromise })
