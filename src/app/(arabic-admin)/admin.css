@@ -67,3 +67,64 @@
 .admin-sidebar .admin-side-nav{align-content:start;gap:12px}.admin-nav-group{display:grid;gap:3px}.admin-nav-group-title{padding:0 11px 4px;color:#99a29b;font-size:10px;font-weight:700}.admin-side-link{font-size:12px}.admin-side-link small{display:grid;min-width:21px;height:21px;place-items:center;border-radius:7px;background:rgba(255,255,255,.68);font-size:10px}.admin-nav-group .admin-side-link--active small{background:#dce9df;color:#35724c}.admin-welcome-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.admin-welcome-actions>a{min-height:43px;font-size:11px}.admin-welcome-actions>a:first-child{background:#d4bd94;border-color:#d4bd94;color:#1e3029}.admin-welcome-actions>a:first-child:hover{background:#e4d1ae}.admin-welcome-actions>a.admin-welcome-secondary{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff}.admin-section-groups{display:grid;gap:23px}.admin-section-cluster{display:grid;gap:11px}.admin-cluster-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid #edf0ed}.admin-cluster-heading h3{margin:0;color:#34473b;font-size:13px}.admin-cluster-heading p{margin:3px 0 0;color:#919a93;font-size:10px}.admin-cluster-heading>span{flex:0 0 auto;padding:4px 8px;border-radius:20px;background:#f4f6f3;color:#879189;font-size:9px}.admin-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-section-card{min-height:132px;padding:15px}.admin-section-card h4{margin:10px 0 3px;color:#2f4136;font-size:12px}.admin-section-card p{font-size:10px}.admin-guide-panel li a{color:#58675d;text-decoration:none}.admin-guide-panel li a:hover{color:#315e3e;text-decoration:underline}.admin-guide-panel ol{gap:12px}.admin-guide-panel li{align-items:center}.section-admin .admin-nav-group-title{padding-top:2px}.section-admin .admin-side-link{font-size:11px}
 @media(max-width:780px){.admin-sidebar .admin-side-nav{display:flex;align-items:flex-start;gap:16px}.admin-nav-group{display:flex;flex:0 0 auto;align-items:center;gap:4px}.admin-nav-group-title{display:none}.admin-nav-group .admin-side-link{min-height:36px;padding-inline:9px;font-size:10px}.admin-nav-group .admin-side-link small{display:none}.admin-dashboard-columns{grid-template-columns:1fr}.admin-guide-panel{display:block}.admin-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-welcome-actions>a{min-height:39px}.section-admin .admin-side-nav{display:flex;align-items:flex-start;gap:16px}}
 @media(max-width:520px){.admin-welcome-actions{width:100%}.admin-welcome-actions>a{flex:1;justify-content:center;padding:9px 8px;font-size:10px}.admin-welcome-actions>a:first-child{flex:1.15}.admin-section-groups{gap:18px}.admin-cluster-heading h3{font-size:12px}.admin-cluster-heading p{font-size:9px}.admin-section-grid{gap:8px}.admin-section-card{min-height:127px;padding:11px}.admin-section-card h4{font-size:11px}.admin-section-card p{font-size:9px}.admin-guide-panel{display:block}}
+
+/* Dark appearance for every screen in the Arabic admin portal. */
+:root{color-scheme:dark;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;color:#e8eeea;background:#0b1110}
+body{background:#0b1110;color:#e8eeea}
+.arabic-admin{--green:#a7c9b3;--green-soft:#1a2c24;--gold:#d4b77f;--muted:#9aa9a0;--line:#29352f;background:#0b1110;color:#e8eeea}
+.arabic-admin--login{background:radial-gradient(ellipse at 80% 10%,rgba(197,164,109,.12),transparent 38%),#0b1110}
+.admin-login-card,.admin-sidebar,.admin-topbar,.admin-stat,.admin-panel,.admin-section-card,.admin-account-dropdown,.admin-account-dialog,.admin-dialog-close,.section-panel,.section-profile-preview,.section-editor,.section-editor-head,.section-editor-actions,.section-localized-field,.section-upload-current{border-color:#29352f;background-color:#141c19;color:#e8eeea}
+.admin-login-card,.admin-account-dialog,.section-editor{box-shadow:0 24px 80px rgba(0,0,0,.38)}
+.admin-brand,.admin-topbar h1,.admin-panel-heading h2,.admin-section-card h3,.admin-section-card h4,.admin-guide-panel h2,.section-intro h2,.section-panel-heading h2,.section-record-main h3,.section-editor-head h2,.admin-dialog-identity strong,.section-profile-preview strong{color:#e8eeea}
+.admin-brand small,.admin-breadcrumb,.admin-side-label,.admin-side-link,.admin-login-intro p,.admin-login-back,.admin-section-card p,.admin-guide-panel>p,.admin-guide-panel li,.section-form-field>small,.section-localized-field>small,.section-tools,.section-profile-preview>span,.section-profile-preview p,.section-empty p,.admin-footer,.admin-cluster-heading p{color:#9aa9a0}
+.admin-kicker,.admin-guide-link,.section-admin .admin-footer a{color:#d4b77f}
+.admin-brand-mark,.admin-card-icon,.admin-guide-icon,.admin-dialog-icon,.section-empty>span{border-color:#4a4030;background:#25251f;color:#d4b77f}
+.admin-side-link:hover,.admin-account-dropdown>button:hover,.admin-dialog-close:hover,.section-record-actions button:hover{background:#202b25;color:#e8eeea}
+.admin-side-link--active{background:#1a3326;color:#c4e2cd}
+.admin-side-link--active svg{color:#8fc29e}
+.admin-sidebar-bottom,.admin-guide-link,.admin-footer,.admin-cluster-heading,.section-editor-head,.section-editor-actions{border-color:#29352f}
+.admin-side-link small,.admin-nav-group .admin-side-link--active small,.admin-card-count,.admin-cluster-heading>span{background:#26352c;color:#b9c9bd}
+.admin-topbar{background:rgba(20,28,25,.94)}
+.admin-search,.admin-preview,.admin-section-card,.section-search,.section-localized-field,.section-profile-preview,.section-upload-current{border-color:#303c35;background:#18211d;color:#dce5de}
+.admin-search input,.section-search input,.section-form-field input:not([type=checkbox]),.section-form-field textarea,.section-form-field select{background:#101714;color:#e8eeea}
+.admin-search input::placeholder,.section-search input::placeholder{color:#77877d}
+.admin-preview{color:#b9d9c2}
+.admin-section-card:hover{border-color:#92784f;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.admin-guide-panel li span{background:#26352c;color:#a9d4b4}
+.admin-account-dropdown{box-shadow:0 14px 35px rgba(0,0,0,.4)}
+.admin-dropdown-identity{border-color:#29352f}
+.admin-dropdown-identity span{color:#9aa9a0}
+.admin-account-dropdown>button{background:transparent;color:#c1cdc5}
+.admin-account-dropdown>button.admin-dropdown-logout{border-color:#29352f;color:#e39a8e}
+.admin-account-dropdown>button.admin-dropdown-logout:hover{background:#38221f}
+.admin-dialog-backdrop,.section-editor-backdrop{background:rgba(0,0,0,.72)}
+.admin-dialog-close{color:#b7c3bb}
+.admin-dialog-description,.admin-field-hint{color:#9aa9a0}
+.admin-account-form label,.section-form-field>span,.section-localized-field legend,.section-checkbox{color:#c5d0c8}
+.admin-account-form input,.section-form-field input:not([type=checkbox]),.section-form-field textarea,.section-form-field select{border-color:#39473f;background:#101714;color:#e8eeea}
+.admin-account-form input:focus,.section-form-field input:focus,.section-form-field textarea:focus,.section-form-field select:focus{border-color:#a58b5e;box-shadow:0 0 0 3px rgba(197,164,109,.14)}
+.admin-avatar-placeholder{background:#26352c;color:#bdd7c4}
+.section-intro{border-color:#334239;background:radial-gradient(ellipse at 100% 0%,rgba(197,164,109,.12),transparent 42%),linear-gradient(120deg,#17231e,#1c2c24);color:#e8eeea}
+.section-intro p,.section-record-main p{color:#a5b1a9}
+.section-intro-count{border-color:#39473f;background:rgba(10,17,13,.28);color:#e8eeea}
+.section-panel{box-shadow:0 8px 25px rgba(0,0,0,.14)}
+.section-record{border-color:#29352f}
+.section-record-icon{background:#25342b;color:#bcd6c3}
+.section-record-actions button,.section-record-actions a{border-color:#39473f;background:#18211d;color:#c6d2ca}
+.section-record-actions button:hover,.section-record-actions a:hover{background:#26352c;color:#fff}
+.section-status{background:#302d22;color:#d8c58e}
+.section-status--published{background:#1c3828;color:#a8d8b3}
+.section-empty{border-color:#303c35;background:#111815}
+.section-profile-preview{background:#111815}
+.section-alert--success{border-color:#31553c;background:#172a1c;color:#a8d8b3}
+.section-alert--error{border-color:#613832;background:#2b1b19;color:#efaa9e}
+.section-load-error p{color:#efaa9e}
+.section-upload-current button{color:#e39a8e}
+.section-checkbox input{accent-color:#80b88e}
+.section-editor-head{background:#18211d}
+.section-form-field input[type=file]{color:#bcc8c0}
+.section-editor-actions{background:#141c19}
+.admin-error{color:#f0a39a}
+.admin-login-form input{border-color:#39473f;background:#101714;color:#e8eeea}
+.admin-primary-button{background:#315c42;color:#f4faf5}
+.admin-primary-button:hover{background:#3d704f}
