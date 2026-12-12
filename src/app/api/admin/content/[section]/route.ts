@@ -104,12 +104,22 @@ export async function GET(_request: Request, context: Context) {
     if ('response' in loaded) return loaded.response
     const { payload, user, section } = loaded
     if (section.global) {
-      const result = await payload.findGlobal({ slug: section.global as any, locale: 'all', depth: 1, overrideAccess: false, user })
+      // Read each locale explicitly. This avoids locale='all' responses varying
+      // between Payload adapters and guarantees the shape expected by the editor.
+      const [arabic, english] = await Promise.all([
+        payload.findGlobal({ slug: section.global as any, locale: 'ar', depth: 1, overrideAccess: false, user }),
+        payload.findGlobal({ slug: section.global as any, locale: 'en', depth: 1, overrideAccess: false, user }),
+      ])
+      const result = { ...(arabic as Data) }
+      for (const field of section.fields) {
+        if (field.localized) result[field.name] = { ar: (arabic as Data)[field.name], en: (english as Data)[field.name] }
+      }
       return NextResponse.json({ global: viewDocument(result as Data, section) })
     }
     const result = await payload.find({ collection: section.collection as any, locale: 'all', depth: 1, draft: true, limit: 100, sort: '-updatedAt', overrideAccess: false, user })
     return NextResponse.json({ docs: result.docs.map((doc) => viewDocument(doc as Data, section)), totalDocs: result.totalDocs })
-  } catch {
+  } catch (error) {
+    console.error('Unable to load admin content section.', error)
     return NextResponse.json({ error: 'تعذر تحميل بيانات هذا القسم.' }, { status: 500 })
   }
 }
