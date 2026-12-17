@@ -134,10 +134,7 @@ export async function POST(request: Request, context: Context) {
       const form = await request.formData()
       const file = form.get('file')
       if (!(file instanceof File) || file.size > 15 * 1024 * 1024) return NextResponse.json({ error: 'اختر ملفًا لا يتجاوز 15 ميغابايت.' }, { status: 400 })
-      const alt = { ar: String(form.get('altAr') || '').trim(), en: String(form.get('altEn') || '').trim() }
-      if (!alt.ar || !alt.en) return NextResponse.json({ error: 'أدخل وصف الصورة بالعربية والإنجليزية.' }, { status: 400 })
-      const created = await payload.create({ collection: 'media', data: { alt: alt.ar }, file: { data: Buffer.from(await file.arrayBuffer()), mimetype: file.type || 'application/octet-stream', name: file.name.replace(/[^\w.-]/g, '-').slice(0, 100), size: file.size }, locale: 'ar', overrideAccess: false, user })
-      await payload.update({ collection: 'media', id: created.id, data: { alt: alt.en }, locale: 'en', overrideAccess: false, user })
+      const created = await payload.create({ collection: 'media', data: {}, file: { data: Buffer.from(await file.arrayBuffer()), mimetype: file.type || 'application/octet-stream', name: file.name.replace(/[^\w.-]/g, '-').slice(0, 100), size: file.size }, locale: 'ar', draft: false, overrideAccess: false, user })
       return NextResponse.json({ doc: viewDocument(created as Data, section) }, { status: 201 })
     }
     const body = await request.json() as Data

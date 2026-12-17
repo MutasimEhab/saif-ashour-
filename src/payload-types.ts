@@ -304,7 +304,7 @@ export interface Post {
  */
 export interface Media {
   id: number;
-  alt: string;
+  alt?: string;
   caption?: {
     root: {
       type: string;

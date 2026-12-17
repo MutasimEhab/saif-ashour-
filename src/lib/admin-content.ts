@@ -161,8 +161,8 @@ export const adminSections: AdminSection[] = [
     ],
   },
   {
-    slug: 'media', title: 'الصور والملفات', description: 'ارفع الصور والملفات الحقيقية لاستخدامها في الموقع.', collection: 'media', create: true, edit: true, remove: true, primary: 'filename', secondary: 'alt',
-    fields: [{ name: 'alt', label: 'وصف الصورة البديل', type: 'text', localized: true, required: true }],
+    slug: 'media', title: 'الصور والملفات', description: 'ارفع الصور والملفات الحقيقية لاستخدامها في الموقع.', collection: 'media', create: true, edit: true, remove: true, primary: 'filename', secondary: 'filename',
+    fields: [],
   },
 ]
 
