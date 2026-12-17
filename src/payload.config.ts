@@ -28,6 +28,7 @@ import { getServerSideURL } from './utilities/getURL'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+const blobReadWriteToken = process.env.SITE_BLOB_READ_WRITE_TOKEN
 
 export default buildConfig({
   admin: {
@@ -92,9 +93,9 @@ export default buildConfig({
   plugins: [
     ...plugins,
     vercelBlobStorage({
-      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      enabled: Boolean(blobReadWriteToken),
       collections: { media: { prefix: 'saif/media' } },
-      token: process.env.BLOB_READ_WRITE_TOKEN,
+      token: blobReadWriteToken,
       clientUploads: true,
     }),
   ],
