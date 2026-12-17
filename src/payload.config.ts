@@ -25,6 +25,8 @@ import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { adminUserAccountMigration } from './migrations/20261206_000000_admin_user_account'
+import { profileCvUploadMigration } from './migrations/20261217_000000_profile_cv_upload'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -74,6 +76,9 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
       connectionTimeoutMillis: 8000,
     },
+    // Apply the versioned production migrations; never push an inferred schema during a build.
+    push: false,
+    prodMigrations: [adminUserAccountMigration, profileCvUploadMigration],
   }),
   collections: [Pages, Posts, Projects, Achievements, LibraryItems, Videos, CVEntries, FAQs, Inquiries, Media, Categories, Users],
   cors: [getServerSideURL()].filter(Boolean),
