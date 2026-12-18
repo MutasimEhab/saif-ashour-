@@ -75,10 +75,7 @@ export default function ArabicAdminSection({ section }: { section: AdminSection 
       const values = { ...editing }
       for (const [fieldName, selectedFile] of Object.entries(uploadFiles)) {
         const form = new FormData()
-        const label = selectedFile.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 120) || 'ملف مرفوع'
         form.set('file', selectedFile)
-        form.set('altAr', label)
-        form.set('altEn', label)
         const mediaResponse = await fetch('/api/admin/content/media', { method: 'POST', body: form })
         const mediaResult = await mediaResponse.json()
         if (!mediaResponse.ok) throw new Error(mediaResult.error || `تعذر رفع الملف: ${selectedFile.name}`)
@@ -162,7 +159,7 @@ export default function ArabicAdminSection({ section }: { section: AdminSection 
       {section.global ? <section className="section-panel section-profile-panel">
         <div className="section-panel-heading">
           <div><span className="admin-kicker">بيانات الموقع الأساسية</span><h2>عدّل المعلومات التي تظهر للزوار</h2></div>
-          <button className="section-primary" disabled={!editableProfile} onClick={() => startEdit(global || Object.fromEntries(section.fields.map((field) => [field.name, emptyValue(field)])), undefined, 'تعديل كل بيانات الملف الشخصي')}><Pencil size={15} /> تعديل كل البيانات</button>
+          <button className="section-primary" disabled={!editableProfile} onClick={() => startEdit(global || Object.fromEntries(section.fields.map((field) => [field.name, emptyValue(field)])), undefined, 'تعديل صورة وبيانات الموقع')}><Pencil size={15} /> تعديل صورة وبيانات الموقع</button>
         </div>
         {loading ? <div className="section-loading"><LoaderCircle className="spin" /> جارٍ تحميل البيانات…</div> : error ? <div className="section-load-error"><p>{error}</p><button className="section-cancel" onClick={() => void load()}>إعادة المحاولة</button></div> : <>
           <div className="section-profile-preview">
