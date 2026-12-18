@@ -85,10 +85,10 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .button-light { background: var(--on-brand); color: var(--brand); }
 .scroll-cue { display: inline-flex; align-items: center; gap: 9px; margin-top: 42px; color: var(--ink-muted); font-size: 12px; font-weight: 600; }
 .scroll-cue svg { color: var(--brand); }
-.hero-aside { width: 100%; max-width: 405px; justify-self: end; }
-.portrait-placeholder { min-height: 330px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--brand-soft); text-align: center; }
+.hero-aside { width: 100%; max-width: 380px; justify-self: end; }
+.portrait-placeholder { aspect-ratio: 4 / 5; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--brand-soft); text-align: center; box-shadow: var(--shadow); }
 .portrait-placeholder--has-image { padding: 0; }
-.portrait-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portrait-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
 .portrait-initials { width: 112px; height: 112px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--brand); font-size: 31px; font-weight: 600; }
 .portrait-placeholder p { max-width: 235px; margin: 18px 0 0; color: var(--ink-muted); font-size: 12px; line-height: 1.7; }
 .portrait-corner { position: absolute; width: 26px; height: 26px; border-color: var(--accent); }
@@ -275,7 +275,8 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   .hero-role { margin-top: 20px; font-size: 17px; }
   .hero-description { font-size: 14px; }
   .hero-aside { max-width: none; display: grid; grid-template-columns: .95fr 1.05fr; align-items: stretch; gap: 10px; }
-  .portrait-placeholder { min-height: 174px; }
+  .hero-aside { max-width: min(100%, 340px); justify-self: center; grid-template-columns: 1fr; }
+  .portrait-placeholder { min-height: 0; aspect-ratio: 4 / 5; }
   .portrait-initials { width: 67px; height: 67px; font-size: 20px; }
   .portrait-placeholder p { max-width: 150px; margin-top: 10px; font-size: 10px; }
   .portrait-corner { width: 18px; height: 18px; }

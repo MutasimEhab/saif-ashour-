@@ -27,6 +27,7 @@ import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
 import { adminUserAccountMigration } from './migrations/20261206_000000_admin_user_account'
 import { profileCvUploadMigration } from './migrations/20261217_000000_profile_cv_upload'
+import { mediaAltOptionalMigration } from './migrations/20261218_000000_media_alt_optional'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -78,7 +79,7 @@ export default buildConfig({
     },
     // Apply the versioned production migrations; never push an inferred schema during a build.
     push: false,
-    prodMigrations: [adminUserAccountMigration, profileCvUploadMigration],
+    prodMigrations: [adminUserAccountMigration, profileCvUploadMigration, mediaAltOptionalMigration],
   }),
   collections: [Pages, Posts, Projects, Achievements, LibraryItems, Videos, CVEntries, FAQs, Inquiries, Media, Categories, Users],
   cors: [getServerSideURL()].filter(Boolean),
