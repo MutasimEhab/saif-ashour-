@@ -43,13 +43,17 @@ export function SocialDock({ locale, socialLinks, whatsapp }: { locale: Locale; 
 
   const phone = whatsapp?.replace(/\D/g, '')
   if (phone) configured.set('whatsapp', { label: 'WhatsApp', url: `https://wa.me/${phone}`, icon: MessageCircle })
-  const visibleLinks = networks.map(({ key }) => configured.get(key)).filter((item): item is NonNullable<typeof item> => Boolean(item))
-
-  if (!visibleLinks.length) return null
+  const visibleLinks = [
+    { key: 'contact', label: locale === 'ar' ? 'تواصل' : 'Contact', url: `/${locale}/contact`, icon: MessageCircle },
+    ...networks.flatMap(({ key }) => {
+      const item = configured.get(key)
+      return item ? [{ ...item, key }] : []
+    }),
+  ]
 
   return (
     <aside className="social-dock" aria-label={locale === 'ar' ? 'روابط التواصل الاجتماعي' : 'Social media links'}>
-      {visibleLinks.map(({ label, url, icon: Icon }) => <a className={`social-dock-link social-${label.toLowerCase()}`} key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+      {visibleLinks.map(({ key, label, url, icon: Icon }) => <a className={`social-dock-link social-${key}`} key={key} href={url} target={key === 'contact' ? undefined : '_blank'} rel={key === 'contact' ? undefined : 'noopener noreferrer'} aria-label={label} title={label}>
         <Icon size={19} strokeWidth={1.9} />
       </a>)}
       <span className="social-dock-divider" aria-hidden="true" />
