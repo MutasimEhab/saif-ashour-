@@ -32,6 +32,7 @@ export default async function HomePage({ params }: Props) {
   const t = copy[locale]
   const profile = await getPublicProfile(locale)
   const portrait = profile.portrait && typeof profile.portrait === 'object' ? profile.portrait : null
+  const portraitUrl = portrait?.url || '/media/saif-ashour-profile.webp'
   const sameAs = Array.isArray(profile.socialLinks) ? profile.socialLinks.filter((item) => item.enabled !== false && item.url).map((item) => item.url) : []
   const personJsonLd = {
     '@context': 'https://schema.org',
@@ -42,7 +43,7 @@ export default async function HomePage({ params }: Props) {
     jobTitle: profile.professionalTitle || copy[locale].role,
     description: profile.introduction || copy[locale].intro,
     knowsAbout: ['International transport', 'Logistics', 'Supply chain management', 'Academic teaching'],
-    ...(portrait?.url ? { image: portrait.url } : {}),
+    image: portraitUrl,
     ...(sameAs.length ? { sameAs } : {}),
   }
   const [projects, library] = await Promise.all([
@@ -68,11 +69,8 @@ export default async function HomePage({ params }: Props) {
             <a className="scroll-cue" href="#focus"><span>{locale === 'ar' ? 'اكتشف المنصة' : 'Explore the platform'}</span><ArrowDown size={15} /></a>
           </div>
           <aside className="hero-aside" aria-label={t.qualificationLabel} data-reveal>
-            <div className={`portrait-placeholder${portrait?.url ? ' portrait-placeholder--has-image' : ''}`}>
-              {portrait?.url ? <img className="portrait-photo" src={portrait.url} alt={portrait.alt || (locale === 'ar' ? 'الصورة الشخصية' : 'Portrait')} /> : <>
-                <div className="portrait-initials" aria-hidden="true">س ش</div>
-                <p>{t.portraitNote}</p>
-              </>}
+            <div className="portrait-placeholder portrait-placeholder--has-image">
+              <img className="portrait-photo" src={portraitUrl} alt={portrait?.alt || (locale === 'ar' ? 'الصورة الشخصية' : 'Portrait')} />
               <span className="portrait-corner portrait-corner-a" />
               <span className="portrait-corner portrait-corner-b" />
             </div>
