@@ -15,9 +15,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const stored = localStorage.getItem('saif-theme')
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const theme = stored || (prefersDark ? 'dark' : 'light')
+    const stored = localStorage.getItem('saif-theme-v2')
+    const theme = stored === 'dark' ? 'dark' : 'light'
     document.documentElement.dataset.theme = theme
     setDark(theme === 'dark')
   }, [])
@@ -32,7 +31,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   function toggleTheme() {
     const theme = dark ? 'light' : 'dark'
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('saif-theme', theme)
+    localStorage.setItem('saif-theme-v2', theme)
     setDark(!dark)
   }
 
