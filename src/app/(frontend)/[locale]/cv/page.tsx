@@ -69,7 +69,7 @@ export default async function CVPage({ params }: { params: Promise<{ locale: str
     education: 'Education & qualifications', experience: 'Professional experience', teaching: 'Academic experience & teaching', training: 'Training', skills: 'Skills', certificates: 'Certificates', languages: 'Languages',
   }
 
-  const cvGroups: CVGroup[] = sectionKeys.map((key) => ({
+  const cvGroups: CVGroup[] = sectionKeys.map((key): CVGroup => ({
     key,
     title: sectionNames[key],
     icon: key === 'education' ? GraduationCap : key === 'experience' || key === 'teaching' ? BriefcaseBusiness : FileCheck2,
