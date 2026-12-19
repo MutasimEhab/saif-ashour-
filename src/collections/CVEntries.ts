@@ -11,8 +11,10 @@ export const CVEntries: CollectionConfig<'cv-entries'> = {
   fields: [
     { name: 'section', type: 'select', required: true, options: [
       { label: 'Education', value: 'education' },
+      { label: 'Positions and job titles', value: 'positions' },
       { label: 'Professional experience', value: 'experience' },
       { label: 'Teaching', value: 'teaching' },
+      { label: 'Conference research', value: 'conference-research' },
       { label: 'Training', value: 'training' },
       { label: 'Skills', value: 'skills' },
       { label: 'Certificates', value: 'certificates' },

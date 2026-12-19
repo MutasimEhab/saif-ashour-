@@ -968,7 +968,7 @@ export interface Video {
  */
 export interface CvEntry {
   id: number;
-  section: 'education' | 'experience' | 'teaching' | 'training' | 'skills' | 'certificates' | 'languages';
+  section: 'education' | 'positions' | 'conference-research' | 'experience' | 'teaching' | 'training' | 'skills' | 'certificates' | 'languages';
   title: string;
   organization?: string | null;
   location?: string | null;

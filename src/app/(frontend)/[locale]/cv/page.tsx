@@ -18,9 +18,9 @@ type CVEntry = {
   sortOrder?: number | null
 }
 
-type CVGroup = { key: string; title: string; icon: LucideIcon; type: 'entry' | 'publication' | 'achievement'; items: Record<string, any>[] }
+type CVGroup = { key: string; title: string; icon: LucideIcon; type: 'entry' | 'publication' | 'achievement'; items: Record<string, any>[]; adminHref: string }
 
-const sectionKeys = ['education', 'experience', 'teaching', 'training', 'skills', 'certificates', 'languages'] as const
+const sectionKeys = ['education', 'positions', 'conference-research', 'teaching', 'experience', 'training', 'skills', 'certificates', 'languages'] as const
 
 function formatYear(value: string | number | null | undefined, locale: Locale) {
   if (!value) return ''
@@ -64,39 +64,49 @@ export default async function CVPage({ params }: { params: Promise<{ locale: str
   const whatsappNumber = String(profile.whatsapp || '').replace(/\D/g, '')
   const cvPdf = profile.cvPdf && typeof profile.cvPdf === 'object' ? profile.cvPdf : null
   const sectionNames: Record<(typeof sectionKeys)[number], string> = ar ? {
-    education: 'المؤهلات العلمية', experience: 'الخبرة المهنية', teaching: 'الخبرة الأكاديمية والتدريس', training: 'التدريب', skills: 'المهارات', certificates: 'الشهادات', languages: 'اللغات',
+    education: 'المؤهلات العلمية', positions: 'المناصب والدرجات الوظيفية', 'conference-research': 'الأبحاث المشاركة في مؤتمرات علمية', teaching: 'الخبرات الأكاديمية والتدريس', experience: 'الخبرات العملية والمهنية', training: 'الدورات والتدريب', skills: 'المهارات', certificates: 'الشهادات', languages: 'اللغات',
   } : {
-    education: 'Education & qualifications', experience: 'Professional experience', teaching: 'Academic experience & teaching', training: 'Training', skills: 'Skills', certificates: 'Certificates', languages: 'Languages',
+    education: 'Education & qualifications', positions: 'Positions & job titles', 'conference-research': 'Conference research', teaching: 'Academic experience & teaching', experience: 'Professional experience', training: 'Training', skills: 'Skills', certificates: 'Certificates', languages: 'Languages',
   }
 
-  const cvGroups: CVGroup[] = sectionKeys.map((key): CVGroup => ({
+  const entryGroups: CVGroup[] = sectionKeys.map((key): CVGroup => ({
     key,
     title: sectionNames[key],
     icon: key === 'education' ? GraduationCap : key === 'experience' || key === 'teaching' ? BriefcaseBusiness : FileCheck2,
     type: 'entry',
     items: entries.filter((entry) => entry.section === key).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)) as Record<string, any>[],
-  })).filter((group) => group.items.length)
+    adminHref: '/ar/admin/cv-entries',
+  }))
 
-  const publications = library.filter((item) => item.type === 'book' || item.type === 'paper')
-  if (publications.length) cvGroups.unshift({
-    key: 'publications',
-    title: ar ? 'الكتب والأبحاث المنشورة' : 'Books & published research',
+  const bookGroup: CVGroup = {
+    key: 'books',
+    title: ar ? 'الكتب الأكاديمية المنشورة' : 'Published academic books',
     icon: BookOpen,
     type: 'publication',
-    items: publications,
-  })
+    items: library.filter((item) => item.type === 'book') as Record<string, any>[],
+    adminHref: '/ar/admin/library-items',
+  }
+  const researchGroup: CVGroup = {
+    key: 'research',
+    title: ar ? 'الأبحاث العلمية المنشورة' : 'Published research',
+    icon: FileCheck2,
+    type: 'publication',
+    items: library.filter((item) => item.type === 'paper') as Record<string, any>[],
+    adminHref: '/ar/admin/library-items',
+  }
 
+  const cvGroups: CVGroup[] = [entryGroups[0], bookGroup, researchGroup, ...entryGroups.slice(1)]
   if (achievements.length) cvGroups.push({
     key: 'achievements',
     title: ar ? 'الإنجازات والجوائز' : 'Achievements & awards',
     icon: Trophy,
     type: 'achievement',
     items: achievements,
+    adminHref: '/ar/admin/achievements',
   })
 
   const profileName = profile.displayName || (ar ? 'سيف شعبان محمود عاشور' : 'Saif Shaaban Mahmoud Ashour')
   const profileTitle = profile.professionalTitle || t.role
-  const totalRecords = cvGroups.reduce((count, group) => count + group.items.length, 0)
   const UpArrow = ar ? ArrowUpLeft : ArrowUpRight
   const resumeSections = [
     { id: 'cv-profile', label: ar ? 'البيانات الشخصية' : 'Personal details' },
@@ -134,16 +144,15 @@ export default async function CVPage({ params }: { params: Promise<{ locale: str
             {whatsappNumber && <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer"><MessageCircle size={15} />{ar ? 'تواصل عبر واتساب' : 'Contact on WhatsApp'}</a>}
           </div>
         </div>
-        <div className="cv-profile-count"><strong>{totalRecords}</strong><span>{ar ? 'عنصر موثق' : 'published entries'}</span></div>
       </section>
 
-      <div className="cv-resume-heading"><div><p className="eyebrow">{ar ? 'المسيرة الأكاديمية والمهنية' : 'Academic & professional career'}</p><h2>{ar ? 'السجل المهني' : 'Professional record'}</h2></div><span>{cvGroups.length} {ar ? 'أقسام' : 'sections'}</span></div>
-      {cvGroups.length ? <div className="cv-groups">
+      <div className="cv-resume-heading"><div><p className="eyebrow">{ar ? 'المسيرة الأكاديمية والمهنية' : 'Academic & professional career'}</p><h2>{ar ? 'السجل المهني' : 'Professional record'}</h2></div></div>
+      <div className="cv-groups">
         {cvGroups.map((group) => {
           const Icon = group.icon
           return <section className={`cv-group cv-group--${group.key}`} key={group.key} id={`cv-${group.key}`}>
-            <header className="cv-group-heading"><span className="cv-group-icon"><Icon size={19} /></span><div><h2>{group.title}</h2><p>{group.items.length} {ar ? 'عنصر' : 'entries'}</p></div></header>
-            {group.type === 'entry' ? <div className="cv-timeline">{group.items.map((item) => {
+            <header className="cv-group-heading"><span className="cv-group-icon"><Icon size={19} /></span><div><h2>{group.title}</h2>{group.items.length > 0 && <p>{group.items.length} {ar ? 'عنصر منشور' : 'published entries'}</p>}</div></header>
+            {group.items.length === 0 ? <div className="cv-section-empty"><p>{ar ? 'لا توجد بيانات منشورة في هذا القسم بعد.' : 'There are no published entries in this section yet.'}</p><a href={group.adminHref}>{ar ? 'إضافة بيانات من لوحة التحكم' : 'Add details in the dashboard'}<UpArrow size={14} /></a></div> : group.type === 'entry' ? <div className="cv-timeline">{group.items.map((item) => {
               const dateStart = formatYear(item.startDate, locale)
               const dateEnd = formatYear(item.endDate, locale)
               const dateLabel = dateStart && dateEnd ? `${dateStart} – ${dateEnd}` : dateStart || dateEnd
@@ -162,7 +171,7 @@ export default async function CVPage({ params }: { params: Promise<{ locale: str
             })}</div> : <div className="cv-publication-list">{group.items.map((item: Record<string, any>) => { const itemUrl = safeHref(item.publicUrl); return <article className="cv-publication" key={item.id}><div className="cv-publication-mark"><Trophy size={18} /></div><div><span className="cv-entry-date"><CalendarDays size={13} />{formatYear(item.date, locale)}</span><h3>{item.title}</h3>{item.issuer && <p className="cv-org">{item.issuer}</p>}{item.description && <p className="cv-entry-description">{item.description}</p>}{itemUrl && <a className="cv-item-link" href={itemUrl} target="_blank" rel="noreferrer">{ar ? 'تفاصيل الإنجاز' : 'Achievement details'}<ExternalLink size={13} /></a>}</div></article>})}</div>}
           </section>
         })}
-      </div> : <div className="empty-state cv-empty-state"><span className="cv-group-icon"><BriefcaseBusiness size={20} /></span><h3>{t.emptyTitle}</h3><p>{ar ? 'ستظهر هنا المؤهلات والخبرات والإنجازات بعد إضافتها ونشرها من لوحة التحكم.' : 'Qualifications, experience, and achievements will appear here after you add and publish them from the dashboard.'}</p></div>}
+      </div>
 
       {cvPdf?.url && <a className="cv-download-note cv-download-link" href={cvPdf.url} target="_blank" rel="noreferrer"><Download size={18} /><span>{ar ? 'تحميل السيرة الذاتية بصيغة PDF' : 'Download CV as PDF'}</span></a>}
       <div className="cv-end-link"><a href={`/${locale}`}>{ar ? 'العودة إلى الموقع' : 'Back to website'}<UpArrow size={15} /></a></div>

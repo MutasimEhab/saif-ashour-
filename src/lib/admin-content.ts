@@ -127,9 +127,9 @@ export const adminSections: AdminSection[] = [
     ],
   },
   {
-    slug: 'cv-entries', title: 'السيرة الذاتية', description: 'أضف التعليم والخبرات والتدريب والمهارات.', collection: 'cv-entries', create: true, primary: 'title', secondary: 'organization',
+    slug: 'cv-entries', title: 'السيرة الذاتية', description: 'أضف المؤهلات والمناصب والأبحاث والخبرات، وستظهر في القسم المناسب من السيرة الذاتية.', collection: 'cv-entries', create: true, primary: 'title', secondary: 'organization',
     fields: [
-      { name: 'section', label: 'القسم', type: 'select', required: true, options: [{ label: 'التعليم', value: 'education' }, { label: 'الخبرة المهنية', value: 'experience' }, { label: 'التدريس', value: 'teaching' }, { label: 'التدريب', value: 'training' }, { label: 'المهارات', value: 'skills' }, { label: 'الشهادات', value: 'certificates' }, { label: 'اللغات', value: 'languages' }] },
+      { name: 'section', label: 'القسم', type: 'select', required: true, options: [{ label: 'المؤهلات العلمية', value: 'education' }, { label: 'المناصب والدرجات الوظيفية', value: 'positions' }, { label: 'الخبرة الأكاديمية والتدريس', value: 'teaching' }, { label: 'الخبرة المهنية والعملية', value: 'experience' }, { label: 'أبحاث المؤتمرات العلمية', value: 'conference-research' }, { label: 'التدريب', value: 'training' }, { label: 'المهارات', value: 'skills' }, { label: 'الشهادات', value: 'certificates' }, { label: 'اللغات', value: 'languages' }] },
       { name: 'title', label: 'المسمى أو المؤهل', type: 'text', localized: true, required: true },
       { name: 'organization', label: 'المؤسسة', type: 'text', localized: true },
       { name: 'location', label: 'الموقع', type: 'text', localized: true },
